@@ -2,7 +2,7 @@
 
 An interactive, self-paced tutorial for rebuilding [**I'm Baby**](https://github.com/annamongillo/im-baby), a scroll-to-grow-up pixel game about how babies learn words in 36 languages, with a scrollytelling data section underneath.
 
-It's written for someone who knows some Python and data analysis but has never used HTML, CSS or JavaScript, and it's designed to be ADHD-friendly: short steps with checkboxes, a checkpoint for every step, XP and ranks, a focus mode and a 20-minute sprint timer.
+It's written in plain language for complete beginners: every technical term is explained the first time it appears, and every line of code has a note saying what it does. It's designed to be ADHD-friendly: short steps with checkboxes, a checkpoint for every step, XP and ranks, a focus mode and a 20-minute sprint timer.
 
 ## How to use it
 

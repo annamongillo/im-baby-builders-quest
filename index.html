@@ -61,6 +61,7 @@ pre code { background: none; border: 0; padding: 0; color: inherit; font-size: i
 .mission b { color: var(--gold); }
 .step { display: grid; grid-template-columns: 34px 1fr; gap: 10px; padding: 12px 0; border-bottom: 1px solid #333c70; }
 .step:last-of-type { border-bottom: 0; }
+.step .txt { min-width: 0; }
 .step input[type=checkbox] { appearance: none; width: 26px; height: 26px; margin: 2px 0 0; border: 3px solid var(--ink); background: #0e1330; box-shadow: inset 0 0 0 2px #4a5490; cursor: pointer; display: grid; place-items: center; }
 .step input[type=checkbox]:checked { background: var(--green); box-shadow: inset 0 0 0 2px #8ee0c0; }
 .step input[type=checkbox]:checked::after { content: "✓"; color: var(--ink); font: 700 16px var(--font); }
@@ -132,196 +133,200 @@ body.focus .hero, body.focus .map-wrap { display: none; }
 <main class="wrap">
   <section class="hero">
     <h1>I'M BABY:<br>THE BUILDER'S QUEST</h1>
-    <p>You're going to rebuild <b>I'm Baby</b> from scratch: a scroll-to-grow-up pixel game about how babies learn words in 36 languages, plus a scrollytelling data section underneath.</p>
-    <p>You already speak Python and pandas. You've never touched HTML, CSS or JavaScript. Perfect. Every step below is tiny, has a checkbox, and ends with something you can <i>see</i>.</p>
-    <p class="fun">Your progress saves in this browser automatically. Close the tab, come back next Tuesday, pick up where you left off.</p>
+    <p>You're going to build <b>I'm Baby</b> yourself. It's a web page that works like a little video game: you scroll down, a baby grows up, and you watch the words it learns pop up, in any of 36 languages.</p>
+    <p>You don't need to know how to make websites. Every step is small. Every step tells you exactly what to type and what you should see after.</p>
+    <p class="fun">Your progress saves by itself. Close the tab whenever you want. Come back later and pick up where you stopped.</p>
   </section>
 
   <section class="map-wrap" aria-label="Quest map">
     <div class="map" id="map"></div>
-    <div class="legend"><span>🐍 = Python</span><span>🧱 = HTML</span><span>🎨 = CSS</span><span>⚡ = JavaScript</span><span>🚀 = shipping</span></div>
+    <div class="legend"><span>🐍 = Python (the data part)</span><span>🧱 = HTML (the page)</span><span>🎨 = CSS (the looks)</span><span>⚡ = JavaScript (the moving parts)</span><span>🚀 = putting it online</span></div>
   </section>
 
-  <div class="mission"><b>How to use this thing (30 seconds):</b> do one level at a time. Tick each box when the CHECKPOINT matches what you see. Hit <b>FOCUS MODE</b> to hide everything except the level you're on. Hit <b>SPRINT</b> for a 20-minute timer that tells you when to take a break. Stuck? Open the pink <b>"Stuck?"</b> drawer under the step before you open Google.</div>
+  <div class="mission"><b>How this works:</b> do one level at a time. Each step has a box. Tick the box when what you see matches the green <b>CHECKPOINT</b>. Press <b>FOCUS MODE</b> to hide everything except the level you're on. Press <b>SPRINT</b> to start a 20-minute timer that reminds you to take a break. Stuck? Open the pink <b>"Stuck?"</b> box under the step.</div>
 
 <!-- ===================== LEVEL 0 ===================== -->
-<section class="level" data-level="0" data-icon="🎒" data-title="Pack your bag">
-<header><span class="num">0</span><h2>🎒 Pack your bag</h2><div class="meta"><b>~20 min</b><br>4 steps</div></header>
+<section class="level" data-level="0" data-icon="🎒" data-title="Get your tools">
+<header><span class="num">0</span><h2>🎒 Get your tools</h2><div class="meta"><b>~20 min</b><br>4 steps</div></header>
 <div class="body">
-  <div class="mission"><b>Mission:</b> install four tools and make one folder. No code yet. You're just setting up the gaming chair.</div>
+  <div class="mission"><b>Goal:</b> install a few free programs and make a folder. No coding yet.</div>
 
   <div class="step" data-xp="10"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>Install Python 3.10+ and three libraries <span class="t">5 min</span></h3>
-    <p>You probably have Python. Open a terminal and run:</p>
+    <h3>Open the terminal and check Python <span class="t">5 min</span></h3>
+    <p>The <b>terminal</b> is a window where you type commands instead of clicking. Mac: open the app called <b>Terminal</b>. Windows: open <b>PowerShell</b>.</p>
+    <p>Type this, then press Enter after each line:</p>
     <pre><code>python3 --version
 pip install pandas numpy scipy</code></pre>
-    <div class="check">The version says 3.10 or higher, and pip finishes without red text.</div>
+    <p>The first line asks "which Python do I have?". The second installs three helper tools for working with tables and numbers.</p>
+    <div class="check">You see something like <code>Python 3.11</code>, and the second command ends without red error text.</div>
+    <details class="stuck"><summary>Stuck? It says "python3 not found"</summary><div>Install Python from <a href="https://www.python.org/downloads/">python.org/downloads</a>. On Windows, tick the box "Add Python to PATH" during install. Then close the terminal, open a new one and try again. On Windows the command may be <code>python</code> instead of <code>python3</code>.</div></details>
   </div></div>
 
   <div class="step" data-xp="10"><input type="checkbox" aria-label="Done"><div class="txt">
     <h3>Install VS Code, Git and Chrome <span class="t">10 min</span></h3>
-    <p><b>VS Code</b> (code editor): <a href="https://code.visualstudio.com/">code.visualstudio.com</a>. <b>Git</b>: <a href="https://git-scm.com/downloads">git-scm.com</a>. <b>Chrome</b> or <b>Firefox</b>: for their built-in developer tools, which you'll use constantly.</p>
-    <p>In VS Code, install the extension <b>Live Server</b> (Extensions icon on the left, search "Live Server", click Install). It auto-refreshes your web page every time you save. Instant gratification, ADHD's best friend.</p>
-    <div class="check">VS Code opens, and you see a "Go Live" button in its bottom-right corner after installing Live Server.</div>
+    <p><b>VS Code</b> is where you'll write code: <a href="https://code.visualstudio.com/">code.visualstudio.com</a>. <b>Git</b> downloads projects from the internet and saves versions of your work: <a href="https://git-scm.com/downloads">git-scm.com</a>. <b>Chrome</b> is the browser you'll test in.</p>
+    <p>Inside VS Code, add one extra called <b>Live Server</b>: click the icon of four little squares on the left, search "Live Server", click Install. It refreshes your web page every time you save, so you see changes right away.</p>
+    <div class="check">VS Code opens, and there's a "Go Live" button in the bottom-right corner.</div>
   </div></div>
 
   <div class="step" data-xp="10"><input type="checkbox" aria-label="Done"><div class="txt">
     <h3>Make the project folder <span class="t">2 min</span></h3>
+    <p>Type these in the terminal. They make a folder called <code>im-baby</code>, go into it, make two folders inside, and open it all in VS Code.</p>
     <pre><code>mkdir im-baby &amp;&amp; cd im-baby
 mkdir -p im-baby-analysis/scripts im-baby-analysis/data
 code .</code></pre>
-    <p>That last line opens the folder in VS Code. (If <code>code</code> isn't found: VS Code → Command Palette → "Shell Command: Install 'code' command in PATH".)</p>
-    <div class="check">VS Code's left sidebar shows <code>im-baby-analysis/</code> with <code>scripts</code> and <code>data</code> inside.</div>
+    <div class="check">VS Code opens. On the left you see <code>im-baby-analysis</code>, with <code>scripts</code> and <code>data</code> inside.</div>
+    <details class="stuck"><summary>Stuck? "code: command not found"</summary><div>Open VS Code yourself, then use File → Open Folder and pick the <code>im-baby</code> folder. Same result.</div></details>
   </div></div>
 
   <div class="step" data-xp="10"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>Meet your secret weapon: the browser console <span class="t">3 min</span></h3>
-    <p>In Chrome, press <code>F12</code> (Mac: <code>Cmd</code>+<code>Option</code>+<code>J</code>). Click the <b>Console</b> tab. Type <code>2 + 2</code> and hit Enter.</p>
-    <p>That's a JavaScript REPL, like typing <code>python3</code> in a terminal. Every error your page makes shows up here in red. When something breaks later, <b>look here first</b>.</p>
-    <div class="check">The console printed <code>4</code>. You just wrote JavaScript. Level up.</div>
+    <h3>Find the browser's hidden helper panel <span class="t">3 min</span></h3>
+    <p>In Chrome, press <code>F12</code> (on a Mac: <code>Cmd</code> + <code>Option</code> + <code>J</code>). A panel opens. Click the tab called <b>Console</b>. Type <code>2 + 2</code> and press Enter.</p>
+    <p>This is the <b>console</b>. When your page breaks, the reason shows up here in red. Whenever something goes wrong later, look here first.</p>
+    <div class="check">It printed <code>4</code>. That was your first line of JavaScript.</div>
   </div></div>
 </div></section>
 
 <!-- ===================== LEVEL 1 ===================== -->
-<section class="level" data-level="1" data-icon="🐍" data-title="Loot the data">
-<header><span class="num">1</span><h2>🐍 Loot the data</h2><div class="meta"><b>~25 min</b><br>3 steps</div></header>
+<section class="level" data-level="1" data-icon="🐍" data-title="Download the data">
+<header><span class="num">1</span><h2>🐍 Download the data</h2><div class="meta"><b>~25 min</b><br>3 steps</div></header>
 <div class="body">
-  <div class="mission"><b>Mission:</b> download three public datasets. This is the treasure the whole game runs on.</div>
+  <div class="mission"><b>Goal:</b> download three free collections of data. The whole game is built from them.</div>
 
   <div class="step" data-xp="15"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>Grab Wordbank's precomputed word files <span class="t">10 min (big download)</span></h3>
-    <p><b>Wordbank</b> collects the CDI: a checklist parents fill in, ticking which words their baby understands or says. Tens of thousands of kids, dozens of languages. The full story of every source is in the <b>Data Codex</b> right after this level.</p>
-    <p>Clone it <i>next to</i> your project folder (not inside it):</p>
+    <h3>Download the baby word data <span class="t">10 min (big download)</span></h3>
+    <p><b>Wordbank</b> is a big public collection of checklists that parents filled in. Each checklist asks: "Which of these words does your baby understand? Which can they say?" There are tens of thousands of babies in dozens of languages. (Everything about where the data comes from is in the <b>Data Codex</b>, the next level.)</p>
+    <p>First go up one folder, so the data sits next to your project, not inside it. Then download:</p>
     <pre><code>cd ..
 git clone --depth 1 --branch gh-pages https://github.com/langcog/wordbank-datapage</code></pre>
-    <p>The <code>--branch gh-pages</code> part matters: the precomputed word files only live on that branch. You'll use three folders inside <code>wordbank-datapage/slices/</code>: <code>unilemmas/</code> (one CSV per cross-language meaning, called a <b>uni-lemma</b>, like "dog" = perro = chien), <code>admins/</code> (one CSV per checklist form) and <code>networks/</code> (word categories).</p>
-    <div class="check"><code>ls wordbank-datapage/slices</code> lists <code>unilemmas</code>, <code>admins</code> and <code>networks</code>.</div>
-    <details class="stuck"><summary>Stuck? The clone is taking forever</summary><div>It's a few hundred MB. <code>--depth 1</code> already skips history. Go get water. Seriously, hydrate.</div></details>
+    <p><code>git clone</code> means "download a copy of this project". <code>--branch gh-pages</code> picks the part of the project that holds the ready-made word files. Don't skip it.</p>
+    <div class="check">Type <code>ls wordbank-datapage/slices</code>. You see <code>unilemmas</code>, <code>admins</code> and <code>networks</code> in the list.</div>
+    <details class="stuck"><summary>Stuck? It's taking forever</summary><div>It's a big download. Go get a glass of water. Seriously.</div></details>
   </div></div>
 
   <div class="step" data-xp="15"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>Grab the checklist definition files (for English translations) <span class="t">5 min</span></h3>
-    <p>Each checklist team wrote an English gloss for every word. That's how <i>ojos</i> becomes "eyes", not "eye". A <b>sparse checkout</b> downloads only the folder you need:</p>
+    <h3>Download the English translations <span class="t">5 min</span></h3>
+    <p>For each language, the people who made its checklist also wrote what every word means in English. That's how the game knows <i>ojos</i> means "eyes". These commands download only that part:</p>
     <pre><code>git clone --depth 1 --filter=blob:none --sparse https://github.com/langcog/wordbank
 cd wordbank &amp;&amp; git sparse-checkout set raw_data &amp;&amp; cd ..</code></pre>
-    <div class="check"><code>ls wordbank/raw_data</code> shows one folder per language.</div>
+    <div class="check">Type <code>ls wordbank/raw_data</code>. You see one folder per language.</div>
   </div></div>
 
   <div class="step" data-xp="15"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>Grab adult word frequencies <span class="t">5 min</span></h3>
-    <p><b>FrequencyWords</b> counts words in movie and TV subtitles. It tells you which words grown-ups say most, so you can compare them with what babies say first.</p>
+    <h3>Download word lists for grown-ups <span class="t">5 min</span></h3>
+    <p><b>FrequencyWords</b> counts how often each word appears in movie and TV subtitles. It tells you which words adults say the most. Later you'll compare those with the words babies say first.</p>
     <pre><code>git clone --depth 1 https://github.com/hermitdave/FrequencyWords</code></pre>
-    <p>You only need <code>content/2018/&lt;code&gt;/&lt;code&gt;_50k.txt</code>, e.g. <code>en</code>, <code>es</code>, <code>fr</code>.</p>
-    <div class="check">Your parent folder now has <code>im-baby/</code>, <code>wordbank-datapage/</code>, <code>wordbank/</code> and <code>FrequencyWords/</code> side by side.</div>
+    <div class="check">The folder you're in now holds four folders side by side: <code>im-baby</code>, <code>wordbank-datapage</code>, <code>wordbank</code> and <code>FrequencyWords</code>.</div>
   </div></div>
 </div></section>
 
 <!-- ===================== DATA CODEX ===================== -->
 <section class="level" data-level="D" data-icon="📜" data-title="The Data Codex">
-<header><span class="num">D</span><h2>📜 The Data Codex: every dataset, where it's from, what's in it</h2><div class="meta"><b>~35 min</b><br>7 steps + quiz</div></header>
+<header><span class="num">D</span><h2>📜 The Data Codex: what the data is and where it comes from</h2><div class="meta"><b>~35 min</b><br>7 steps + quiz</div></header>
 <div class="body">
-  <div class="mission"><b>Mission:</b> know your data cold. A data piece is only as trustworthy as its sources, and readers (and editors) will ask. This level is your reference card: come back to it any time a number looks weird.</div>
+  <div class="mission"><b>Goal:</b> understand your data before you use it. If someone asks "where did this number come from?", you'll know. Come back here whenever something looks odd.</div>
 
   <div class="step" data-xp="20"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>Meet the three raw sources <span class="t">8 min</span></h3>
+    <h3>The three places the data comes from <span class="t">8 min</span></h3>
     <table>
-      <tr><th>Source</th><th>What it is</th><th>Who / where</th><th>Terms</th><th>Feeds</th></tr>
-      <tr><td><b>Wordbank</b> word files<br><code>wordbank-datapage/slices/</code></td>
-        <td>Shares of children who understand or say each word, by language, age in months and checklist. Built from the <b>MacArthur-Bates Communicative Development Inventory (CDI)</b> and its adaptations: checklists parents fill in about their own child.</td>
-        <td>Wordbank, Language and Cognition Lab, Stanford (<a href="https://wordbank.stanford.edu">wordbank.stanford.edu</a>). Precomputed "slices" from the <code>gh-pages</code> branch of <code>langcog/wordbank-datapage</code>.</td>
-        <td>Public, open repository. Check the site's terms before publishing and cite Frank et al. (2017).</td>
-        <td>Every age in the game and data section.</td></tr>
-      <tr><td><b>Wordbank</b> checklist definitions<br><code>wordbank/raw_data/</code></td>
-        <td>One CSV per checklist listing every item: the word, its category and an English <code>gloss</code> written by that checklist's adaptation team.</td>
-        <td><code>langcog/wordbank</code> on GitHub (main Wordbank repository).</td>
-        <td>As above.</td>
-        <td>English translations under non-English words.</td></tr>
-      <tr><td><b>FrequencyWords</b> (2018)<br><code>FrequencyWords/content/2018/</code></td>
-        <td>Word counts from film and TV subtitles: one <code>word count</code> pair per line, 50,000 most common words per language.</td>
-        <td>Compiled by Hermit Dave from the <b>OpenSubtitles2018</b> corpus (Lison, Tiedemann &amp; Kouylekov, 2018).</td>
-        <td>MIT license for code; CC BY-SA 4.0 for the word lists.</td>
-        <td>Adult frequency ranks: the "textbook words" comparison and the top-1,000 chart.</td></tr>
+      <tr><th>Name</th><th>What's in it</th><th>Who made it</th><th>Rules for using it</th><th>What it's used for</th></tr>
+      <tr><td><b>Wordbank word files</b><br><code>wordbank-datapage/slices/</code></td>
+        <td>For each word, language and age (in months): what share of babies understand it or say it. It comes from a checklist called the <b>CDI</b> that parents fill in about their own child.</td>
+        <td>Wordbank, a project at Stanford University (<a href="https://wordbank.stanford.edu">wordbank.stanford.edu</a>).</td>
+        <td>Free and public. Check the website's terms before you publish, and give credit (the citation is in step 7).</td>
+        <td>Every age in the game and the charts.</td></tr>
+      <tr><td><b>Wordbank checklists</b><br><code>wordbank/raw_data/</code></td>
+        <td>The list of words on each language's checklist, with an English translation for each one.</td>
+        <td>Same Wordbank team.</td>
+        <td>Same as above.</td>
+        <td>The small English words under foreign words.</td></tr>
+      <tr><td><b>FrequencyWords</b><br><code>FrequencyWords/content/2018/</code></td>
+        <td>The 50,000 most common words in each language, counted from movie and TV subtitles. One line per word: the word, then how many times it appeared.</td>
+        <td>Hermit Dave, using a big subtitle collection called <b>OpenSubtitles2018</b>.</td>
+        <td>Free to use if you give credit and share alike (license: CC BY-SA 4.0).</td>
+        <td>Comparing baby words with the words adults use most.</td></tr>
     </table>
-    <details><summary>What exactly is a CDI?</summary><div>A long checklist of early words grouped by category (animals, food, action words…). A parent ticks each word their child "understands" or "understands and says". The infant form (often called <b>Words &amp; Gestures</b>, roughly 8 to 18 months) asks both; the toddler form (<b>Words &amp; Sentences</b>, roughly 16 to 30 months) asks only "says". Each language has its own adaptation, written by local researchers: adapted, not just translated, so word lists differ between languages.</div></details>
+    <details><summary>What is the CDI checklist, exactly?</summary><div>A long list of words a young child might know, sorted into groups (animals, food, action words…). A parent ticks each word their child "understands" or "says". There's a version for babies (about 8 to 18 months) that asks both, and a version for toddlers (about 16 to 30 months) that only asks "says". Each language has its own checklist, written by local researchers, so the word lists aren't identical between languages.</div></details>
   </div></div>
 
   <div class="step" data-xp="15"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>Learn the vocabulary (the data kind) <span class="t">5 min</span></h3>
+    <h3>Words you'll see a lot <span class="t">5 min</span></h3>
     <table>
-      <tr><th>Term</th><th>Meaning</th></tr>
-      <tr><td><b>uni-lemma</b></td><td>Wordbank's cross-language meaning label. <i>perro</i>, <i>chien</i> and <i>dog</i> all share the uni-lemma <code>dog</code>. It's the join key for comparing languages.</td></tr>
-      <tr><td><b>measure</b></td><td><code>produces</code> (says) or <code>understands</code>.</td></tr>
-      <tr><td><b>prop</b>, <b>n</b></td><td>Share of children with the word, out of <code>n</code> children measured at that age.</td></tr>
-      <tr><td><b>AoA</b> (age of acquisition)</td><td>Age in months where a fitted curve says 50% of children have the word. A population number, not one child's age.</td></tr>
-      <tr><td><b>extrapolated</b></td><td>An AoA more than 3 months before or 6 months after the ages actually observed. Dropped from every summary.</td></tr>
-      <tr><td><b>lexical class</b></td><td>The five teams: nouns, verbs (CDI "action words"), adjectives ("descriptive words"), function words, sounds &amp; routines.</td></tr>
-      <tr><td><b>gloss</b></td><td>The checklist team's English rendering of an item (<i>ojos</i> → "eyes").</td></tr>
-      <tr><td><b>form</b> / <b>instrument</b></td><td>One version of the checklist for one language (e.g. Spanish (Mexican) Words &amp; Sentences).</td></tr>
+      <tr><th>Word</th><th>What it means</th></tr>
+      <tr><td><b>uni-lemma</b></td><td>A shared English label for the same idea in every language. <i>perro</i> (Spanish), <i>chien</i> (French) and <i>dog</i> all get the label <code>dog</code>. It's how you match words between languages.</td></tr>
+      <tr><td><b>measure</b></td><td>Either <code>produces</code> (the baby says it) or <code>understands</code>.</td></tr>
+      <tr><td><b>prop</b> and <b>n</b></td><td><code>n</code> is how many babies were asked about at that age. <code>prop</code> is the share of them who have the word (0.5 means half).</td></tr>
+      <tr><td><b>AoA</b> (age of acquisition)</td><td>The age, in months, when <b>half</b> of babies have the word. It's about babies in general, not any one baby.</td></tr>
+      <tr><td><b>extrapolated</b></td><td>A guess that goes too far past the ages anyone actually measured. These get thrown out.</td></tr>
+      <tr><td><b>word class</b></td><td>The five kinds of words: nouns (things), verbs (actions), adjectives (describing words), function words (little words like "the", "in", "my") and sounds &amp; routines ("moo", "bye-bye").</td></tr>
+      <tr><td><b>gloss</b></td><td>The English translation of a word on a checklist (<i>ojos</i> → "eyes").</td></tr>
     </table>
   </div></div>
 
   <div class="step" data-xp="20"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>Follow the data pipeline <span class="t">5 min</span></h3>
-    <p>Every arrow is a Python script in <code>im-baby-analysis/scripts/</code>. Read it like a pandas method chain.</p>
+    <h3>How the data gets turned into the game <span class="t">5 min</span></h3>
+    <p>Six small Python programs (called <b>scripts</b>) run one after another. Each one reads some files and writes a new one, like a relay race.</p>
     <table>
-      <tr><th>#</th><th>Script</th><th>Reads</th><th>Writes</th><th>Used by</th></tr>
-      <tr><td>1</td><td><code>build_aoa.py</code></td><td>slices: <code>unilemmas/</code>, <code>admins/</code></td><td><code>unilemma_props.csv.gz</code>, <code>aoa.csv</code></td><td>everything below</td></tr>
-      <tr><td>2</td><td><code>explore.py</code></td><td><code>aoa.csv</code>, slices: <code>networks/</code></td><td><code>aoa_classified.csv</code>, <code>universal_words.csv</code>, <code>class_by_language.csv</code>, <code>comp_prod_gap.csv</code></td><td>steps 3 to 5; early exploration</td></tr>
-      <tr><td>3</td><td><code>freq_compare.py</code></td><td><code>aoa_classified.csv</code>, FrequencyWords</td><td><code>aoa_vs_frequency.csv</code></td><td>early exploration (9 languages)</td></tr>
-      <tr><td>4</td><td><code>make_page_data.py</code></td><td>the files above</td><td><code>page_data.json</code></td><td>the first exploration page, "What Babies Say First"</td></tr>
-      <tr><td>5</td><td><code>story_data.py</code></td><td><code>aoa_classified.csv</code>, FrequencyWords, <code>wordbank/raw_data</code></td><td><code>story_data.json</code></td><td><b>the game and its data section</b></td></tr>
+      <tr><th>#</th><th>Script</th><th>Reads</th><th>Makes</th><th>Used for</th></tr>
+      <tr><td>1</td><td><code>build_aoa.py</code></td><td>Wordbank word files</td><td><code>unilemma_props.csv.gz</code>, <code>aoa.csv</code></td><td>everything after</td></tr>
+      <tr><td>2</td><td><code>explore.py</code></td><td><code>aoa.csv</code> and Wordbank word groups</td><td><code>aoa_classified.csv</code> and a few summary files</td><td>the next scripts</td></tr>
+      <tr><td>3</td><td><code>freq_compare.py</code></td><td>the files above, FrequencyWords</td><td><code>aoa_vs_frequency.csv</code></td><td>early testing</td></tr>
+      <tr><td>4</td><td><code>make_page_data.py</code></td><td>the files above</td><td><code>page_data.json</code></td><td>an early test page</td></tr>
+      <tr><td>5</td><td><code>story_data.py</code></td><td><code>aoa_classified.csv</code>, FrequencyWords, Wordbank checklists</td><td><code>story_data.json</code></td><td><b>the game and its charts</b></td></tr>
       <tr><td>6</td><td><code>log_odds.py</code></td><td><code>unilemma_props.csv.gz</code>, <code>story_data.json</code></td><td><code>log_odds.json</code></td><td>the "most and least typical words" chart</td></tr>
     </table>
-    <div class="check">You can say, out loud, which two files the finished page actually loads. (Answer: <code>story_data.json</code> and <code>log_odds.json</code>, glued in by <code>build.py</code>.)</div>
+    <div class="check">You can say which two files the finished page uses: <code>story_data.json</code> and <code>log_odds.json</code>.</div>
   </div></div>
 
   <div class="step" data-xp="25"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>The data dictionary: every file, every column <span class="t">8 min</span></h3>
-    <details open><summary><code>unilemma_props.csv.gz</code>: the cleaned base table</summary><div>
-      <p>One row per language × uni-lemma × measure × age. Columns: <code>language, age, words, n, measure, prop, uni_lemma</code>. <code>words</code> holds the language's spelling(s) of the item. "Understands" rows survive only at ages where 95%+ of children were on a form that asks it and 20+ children were measured.</p></div></details>
-    <details><summary><code>aoa.csv</code>: one age of acquisition per word (38,324 rows)</summary><div>
-      <p><code>language, uni_lemma, measure, word, aoa, slope, n_total, age_min, age_max, prop_at_max, extrapolated</code>. <code>slope</code> is how steep the S-curve is; <code>age_min</code>/<code>age_max</code> are the ages observed; <code>prop_at_max</code> is the share at the oldest age.</p></div></details>
-    <details><summary><code>aoa_classified.csv</code>: AoA plus category and class (32,636 rows)</summary><div>
-      <p>Same columns plus <code>category</code> (checklist section, e.g. <code>animals</code>, <code>pronouns</code>) and <code>lex_class</code>. Extrapolated rows removed. The source of truth for word classes.</p></div></details>
-    <details><summary><code>universal_words.csv</code>: meanings found in 25+ languages (407 rows)</summary><div>
-      <p><code>uni_lemma, n_lang, median_aoa, q25, q75, lex_class, category</code>. Example: <i>daddy</i>, 28 languages, median 11.8 months.</p></div></details>
-    <details><summary><code>class_by_language.csv</code> and <code>comp_prod_gap.csv</code>: early-exploration summaries</summary><div>
-      <p>Median age per class per language, and months from understanding to saying per meaning. These were made <b>before</b> verbs and adjectives were split and before the understanding chart's minimum rose to 15 languages, so they use older groupings (<code>predicates</code>, minimum 10 languages). The finished page recomputes both charts in JavaScript from <code>story_data.json</code>. Treat these two files as history, not as the published numbers.</p></div></details>
-    <details><summary><code>aoa_vs_frequency.csv</code>: babies vs. subtitles (5,467 rows, 9 languages)</summary><div>
-      <p><code>aoa_classified</code> columns plus <code>form</code> (spelling matched), <code>freq_rank</code> and <code>language_code</code>.</p></div></details>
-    <details><summary><code>story_data.json</code>: what the game eats</summary><div>
-      <p>Keys: <code>langs</code> (36 names), <code>data</code>, <code>gaps</code>, <code>gapsA</code>, <code>nlang</code>, <code>classes</code>. <code>data[language]</code> is a list of rows sorted by age; 21,225 rows in total:</p>
-      <pre><code>[meaning, word, class, age_says, age_understands, cross_language_median, adult_freq_rank, english]</code></pre>
-      <p><code>word</code> is a string or <code>[short label, all spellings]</code>. <code>class</code>: 0 nouns, 1 verbs, 2 function words, 3 sounds &amp; routines, 4 adjectives. Missing values are <code>null</code>. <code>gaps</code> / <code>gapsA</code>: median age of verbs / adjectives minus nouns, per language.</p></div></details>
-    <details><summary><code>log_odds.json</code>: most and least typical words</summary><div>
-      <p><code>meta</code> (<code>window</code> [0, 48] months, <code>core</code> = 517 meanings compared) and <code>lo[language]</code> with <code>top</code> and <code>bottom</code> (10 each) and <code>n</code>. Each item: <code>[meaning, z, native word, english, class, % here, % elsewhere]</code>.</p></div></details>
+    <h3>What's inside each file <span class="t">8 min</span></h3>
+    <p>Click each one to open it. You don't have to memorize this. It's here to look things up.</p>
+    <details open><summary><code>unilemma_props.csv.gz</code>: the cleaned starting table</summary><div>
+      <p>One row for each language + word + "says or understands" + age. Columns: <code>language, age, words, n, measure, prop, uni_lemma</code>. <code>words</code> is how that language spells it.</p></div></details>
+    <details><summary><code>aoa.csv</code>: when half of babies have each word (38,324 rows)</summary><div>
+      <p>Columns: <code>language, uni_lemma, measure, word, aoa, slope, n_total, age_min, age_max, prop_at_max, extrapolated</code>. <code>aoa</code> is the age in months. <code>age_min</code> and <code>age_max</code> are the youngest and oldest ages measured.</p></div></details>
+    <details><summary><code>aoa_classified.csv</code>: the same, plus the kind of word (32,636 rows)</summary><div>
+      <p>Adds <code>category</code> (the checklist group, like <code>animals</code>) and <code>lex_class</code> (noun, verb, and so on). Bad guesses are removed.</p></div></details>
+    <details><summary><code>universal_words.csv</code>: ideas found in 25+ languages (407 rows)</summary><div>
+      <p>Columns: <code>uni_lemma, n_lang, median_aoa, q25, q75, lex_class, category</code>. Example: <i>daddy</i> is in 28 languages, and the typical age is 11.8 months.</p></div></details>
+    <details><summary><code>class_by_language.csv</code> and <code>comp_prod_gap.csv</code>: old practice files</summary><div>
+      <p>Made early on, before verbs and adjectives were separated. The finished page doesn't use them. Treat them as old notes, not as the final numbers.</p></div></details>
+    <details><summary><code>aoa_vs_frequency.csv</code>: baby words vs. grown-up words (5,467 rows, 9 languages)</summary><div>
+      <p>Adds <code>freq_rank</code>: 1 means the most common word adults say.</p></div></details>
+    <details><summary><code>story_data.json</code>: the file the game reads</summary><div>
+      <p>It holds the 36 language names and, for each language, a list of words sorted by age (21,225 words in total). Each word is a short list of 8 things, always in this order:</p>
+      <pre><code>[idea, word, kind, age_says, age_understands, typical_age_everywhere, adult_rank, english]</code></pre>
+      <p><code>kind</code> is a number: 0 nouns, 1 verbs, 2 function words, 3 sounds &amp; routines, 4 adjectives. <code>null</code> means "we don't know".</p></div></details>
+    <details><summary><code>log_odds.json</code>: each language's most and least typical words</summary><div>
+      <p>For each language, the 10 words its babies say much more than babies elsewhere, and the 10 they say much less. Each entry includes the word, its English, and the share of babies saying it here vs. in other languages.</p></div></details>
   </div></div>
 
   <div class="step" data-xp="15"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>Know your coverage <span class="t">3 min</span></h3>
+    <h3>How much data there is <span class="t">3 min</span></h3>
     <table>
-      <tr><th>What</th><th>Count</th><th>Why it's not "everything"</th></tr>
-      <tr><td>Languages in the game</td><td>36</td><td>Wordbank has more; only languages with 300+ words that have a usable AoA are kept. Sign languages and a few small checklists are left out.</td></tr>
-      <tr><td>Language-word rows in the game</td><td>21,225</td><td>Checklists differ in length, from about 340 to 770 words per language.</td></tr>
-      <tr><td>Languages with "understands" data</td><td>26</td><td>The rest have no infant form passing the 95% rule.</td></tr>
-      <tr><td>Languages with adult frequency ranks</td><td>33</td><td>No FrequencyWords list, or no spelling match, for the other 3.</td></tr>
-      <tr><td>Meanings in the log-odds comparison</td><td>517</td><td>Only meanings on 20+ checklists.</td></tr>
+      <tr><th>What</th><th>How many</th><th>Why not more</th></tr>
+      <tr><td>Languages in the game</td><td>36</td><td>Only languages with at least 300 usable words. Sign languages and a few small checklists are left out.</td></tr>
+      <tr><td>Words in the game, all languages added up</td><td>21,225</td><td>Each language's checklist has between about 340 and 770 words.</td></tr>
+      <tr><td>Languages with "understands" data</td><td>26</td><td>The others didn't ask enough babies about understanding.</td></tr>
+      <tr><td>Languages with grown-up word lists</td><td>33</td><td>3 languages have no matching subtitle list.</td></tr>
+      <tr><td>Ideas compared in the "typical words" chart</td><td>517</td><td>Only ideas that appear on at least 20 checklists.</td></tr>
     </table>
   </div></div>
 
   <div class="step" data-xp="20"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>Memorize the caveats (say them before a critic does) <span class="t">4 min</span></h3>
-    <p><b>Parent report.</b> Parents tick boxes; they can over- or under-report, especially for "understands".</p>
-    <p><b>Samples differ.</b> Each language's children were recruited by different labs, in different years, in different numbers. Cross-language differences can partly be sample differences.</p>
-    <p><b>Checklists differ.</b> Adaptations aren't translations, so a word can be missing from one language's list. Uni-lemmas link meanings, not identical items.</p>
-    <p><b>AoA is a population midpoint.</b> "Half of children by 18 months" says nothing about any one child.</p>
-    <p><b>Understanding is measured early.</b> Only infant forms ask it, and how long they run varies by language (9 to 36 months), so late-understood words are underrepresented.</p>
-    <p><b>Frequency comes from subtitles.</b> That's adults talking to adults on screen, not speech to babies.</p>
-    <p><b>Translations are curated, not audited.</b> Glosses come from checklist teams; 121 singular/plural mismatches were fixed by hand; Polish and Faroese have no glosses and use meaning labels.</p>
+    <h3>The data's weak spots (know them before anyone asks) <span class="t">4 min</span></h3>
+    <p><b>Parents fill it in.</b> Parents can miss words or tick too many, especially for "understands".</p>
+    <p><b>Different groups of babies.</b> Each language's babies were found by different researchers, at different times, in different numbers. So some differences between languages might come from that.</p>
+    <p><b>Different checklists.</b> Each language has its own list, so a word can be missing from one language just because it wasn't asked.</p>
+    <p><b>"Half of babies" isn't one baby.</b> A word learned "at 18 months" means half of babies have it by then. Plenty learn it earlier or later.</p>
+    <p><b>"Understands" is only asked of young babies,</b> and how long it's asked depends on the language (from 9 up to 36 months). Words babies understand late show up less.</p>
+    <p><b>Grown-up words come from movies and TV,</b> not from how parents talk to babies.</p>
+    <p><b>Translations were checked by hand, not one by one in a dictionary.</b> 121 singular/plural mix-ups were fixed (like <i>ojos</i> → "eyes"). Polish and Faroese had no translations, so they use the shared English labels.</p>
   </div></div>
 
   <div class="step" data-xp="15"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>Paste these citations into your methods <span class="t">2 min</span></h3>
+    <h3>Give credit: copy these into your project <span class="t">2 min</span></h3>
+    <p>When you publish, list your sources. Press COPY and paste them at the bottom of your page or README.</p>
     <pre><code>Frank, M. C., Braginsky, M., Yurovsky, D., & Marchman, V. A. (2017). Wordbank: An open repository for developmental vocabulary data. Journal of Child Language, 44(3), 677–694. https://doi.org/10.1017/S0305000916000209
 
 Frank, M. C., Braginsky, M., Yurovsky, D., & Marchman, V. A. (2021). Variability and Consistency in Early Language Learning: The Wordbank Project. MIT Press.
@@ -331,450 +336,455 @@ Dave, H. FrequencyWords (2018 lists). https://github.com/hermitdave/FrequencyWor
 Lison, P., Tiedemann, J., & Kouylekov, M. (2018). OpenSubtitles2018: Statistical rescoring of sentence alignments in large, noisy parallel corpora. Proceedings of LREC 2018.
 
 Monroe, B. L., Colaresi, M. P., & Quinn, K. M. (2008). Fightin' words: Lexical feature selection and evaluation for identifying the content of political conflict. Political Analysis, 16(4), 372–403. https://doi.org/10.1093/pan/mpn018</code></pre>
-    <p class="fun">Fonts: Pixelify Sans and Silkscreen, both under the SIL Open Font License 1.1. Credit them in your README too.</p>
+    <p class="fun">The pixel fonts are Pixelify Sans and Silkscreen. Both are free (SIL Open Font License). Credit them too.</p>
   </div></div>
 
   <div class="quiz" data-xp="15">
-    <div class="q">An editor asks why Turkish "abla" shows up as typical. What data is that claim built on?</div>
+    <div class="q">Someone asks why the Turkish word "abla" (big sister) shows up as "typical". Where does that come from?</div>
     <button data-ok="0">Turkish movie subtitles</button>
-    <button data-ok="1">Parent-reported Wordbank checklists: the share of Turkish children under 4 said to say it, compared with 35 other languages</button>
+    <button data-ok="1">Wordbank checklists: lots more Turkish parents say their child says it, compared with parents in 35 other languages</button>
     <button data-ok="0">A Turkish dictionary</button>
-    <div class="why">The log-odds chart uses only Wordbank's "produces" data (via <code>unilemma_props.csv.gz</code>). FrequencyWords is used for the adult-frequency comparisons, not this one.</div>
+    <div class="why">That chart only uses the parents' checklists. The movie subtitles are only used to compare baby words with grown-up words.</div>
   </div>
 </div></section>
 
 <!-- ===================== LEVEL 2 ===================== -->
-<section class="level" data-level="2" data-icon="🐍" data-title="Age of acquisition">
-<header><span class="num">2</span><h2>🐍 When does a baby "get" a word?</h2><div class="meta"><b>~45 min</b><br>4 steps</div></header>
+<section class="level" data-level="2" data-icon="🐍" data-title="When do babies learn a word?">
+<header><span class="num">2</span><h2>🐍 Find out when babies learn each word</h2><div class="meta"><b>~45 min</b><br>4 steps</div></header>
 <div class="body">
-  <div class="mission"><b>Mission:</b> for every language and word, estimate the <b>age of acquisition (AoA)</b>: the age in months when half of babies say it. This one number drives everything in the game.</div>
+  <div class="mission"><b>Goal:</b> for every word in every language, work out the age when half of babies say it. That one number decides when each word pops up in the game.</div>
 
   <div class="step" data-xp="20"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>Stack the uni-lemma files into one tidy table <span class="t">15 min</span></h3>
-    <p>Load every CSV in <code>slices/unilemmas/</code> and concatenate. You want one long table: <code>language, uni_lemma, measure, age, n, prop</code>. <code>measure</code> is <code>produces</code> (says) or <code>understands</code>. <code>prop</code> is the share of the <code>n</code> kids that age who have the word.</p>
+    <h3>Put all the word files into one big table <span class="t">15 min</span></h3>
+    <p>The data comes in hundreds of small spreadsheet files (CSV files). This code opens them all and stacks them into one long table, like pasting many spreadsheets one under another.</p>
     <pre><code><span class="k">import</span> glob, pandas <span class="k">as</span> pd
-files = glob.glob(<span class="s">"../wordbank-datapage/slices/unilemmas/*.csv"</span>)
-raw = pd.concat((pd.read_csv(f) <span class="k">for</span> f <span class="k">in</span> files), ignore_index=<span class="k">True</span>)
-raw.head()   <span class="c"># peek at the real column names first, then rename to the six above</span></code></pre>
-    <div class="check">You have one DataFrame with hundreds of thousands of rows and those six columns.</div>
+files = glob.glob(<span class="s">"../wordbank-datapage/slices/unilemmas/*.csv"</span>)   <span class="c"># find every file</span>
+raw = pd.concat((pd.read_csv(f) <span class="k">for</span> f <span class="k">in</span> files), ignore_index=<span class="k">True</span>)  <span class="c"># stack them</span>
+raw.head()   <span class="c"># show the first 5 rows so you can look at the column names</span></code></pre>
+    <p>Rename the columns so you end up with these six: <code>language, uni_lemma, measure, age, n, prop</code>.</p>
+    <div class="check">You have one table with a huge number of rows and those six columns.</div>
   </div></div>
 
   <div class="step" data-xp="20"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>The sneaky trap: "understands" is only asked of babies <span class="t">10 min</span></h3>
-    <p>Older kids fill in a longer form that only asks "says". If you pool them, "understands" looks like it <i>drops</i> as kids age. Fix: keep "understands" only at ages where at least 95% of kids were on a form that asks it, and at least 20 kids were measured. Use <code>slices/admins/</code> to count, per language and age, how many kids had a comprehension score.</p>
-    <pre><code>clean = raw[<span class="s">"n_comp"</span>].fillna(<span class="n">0</span>) &gt;= <span class="n">0.95</span> * raw[<span class="s">"n"</span>]
+    <h3>Watch out for a sneaky problem <span class="t">10 min</span></h3>
+    <p>Only the baby checklist asks "understands". The toddler checklist doesn't. If you mix them, it looks like children understand <i>fewer</i> words as they get older, which is nonsense.</p>
+    <p>The fix: only keep "understands" numbers at ages where almost everyone (95% or more) was asked about understanding, and at least 20 babies were asked. You can count this using the <code>admins</code> folder.</p>
+    <pre><code>clean = raw[<span class="s">"n_comp"</span>].fillna(<span class="n">0</span>) &gt;= <span class="n">0.95</span> * raw[<span class="s">"n"</span>]   <span class="c"># 95%+ were asked "understands"</span>
 u = raw[<span class="s">"measure"</span>] == <span class="s">"understands"</span>
-raw = raw[~u | (clean &amp; (raw[<span class="s">"n"</span>] &gt;= <span class="n">20</span>))]</code></pre>
-    <p class="fun">This is the kind of bug that makes a whole chart lie quietly. You just dodged it. +20 XP for paranoia.</p>
+raw = raw[~u | (clean &amp; (raw[<span class="s">"n"</span>] &gt;= <span class="n">20</span>))]           <span class="c"># keep "says" rows, and only good "understands" rows</span></code></pre>
+    <p class="fun">This kind of mistake can quietly make a chart wrong. You just avoided it. +20 XP.</p>
   </div></div>
 
   <div class="step" data-xp="25"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>Fit an S-curve, find where it crosses 50% <span class="t">15 min</span></h3>
-    <p>For one language + word + measure: <code>prop</code> rises with age in an S shape. Fit a <b>weighted logistic regression</b> (weights = number of kids) and solve for the age where the curve hits 0.5.</p>
+    <h3>Find the age when half of babies have the word <span class="t">15 min</span></h3>
+    <p>Picture a chart for one word: age along the bottom, "share of babies who say it" going up. It starts near 0, rises, and flattens near the top, like a stretched-out letter S.</p>
+    <p>This code draws the best-fitting S through the data, then finds the age where the S crosses the halfway mark (0.5). You can copy it as is.</p>
     <pre><code><span class="k">import</span> numpy <span class="k">as</span> np
 <span class="k">from</span> scipy.optimize <span class="k">import</span> minimize
 
 <span class="k">def</span> aoa(age, prop, n):
-    k = prop * n                                  <span class="c"># kids who have the word</span>
-    <span class="k">def</span> nll(b):                                   <span class="c"># binomial negative log-likelihood</span>
+    k = prop * n                                  <span class="c"># how many babies have the word</span>
+    <span class="k">def</span> badness(b):                               <span class="c"># how badly a given S-curve fits</span>
         p = np.clip(<span class="n">1</span> / (<span class="n">1</span> + np.exp(-(b[<span class="n">0</span>] + b[<span class="n">1</span>] * age))), <span class="n">1e-9</span>, <span class="n">1</span> - <span class="n">1e-9</span>)
         <span class="k">return</span> -(k * np.log(p) + (n - k) * np.log(<span class="n">1</span> - p)).sum()
-    b0, b1 = minimize(nll, [-<span class="n">5</span>, <span class="n">0.25</span>]).x
-    <span class="k">return</span> -b0 / b1                              <span class="c"># logit = 0  ⇔  p = 0.5</span></code></pre>
-    <p>Run it with <code>groupby(["language", "uni_lemma", "measure"])</code>. Then <b>throw away</b> estimates more than 3 months before or 6 months after the ages you actually observed: those are extrapolations, not evidence.</p>
-    <div class="check">"mommy" in American English lands at about 11 months for "says". If you got 400 months, your slope is probably negative or the fit failed: check <code>b1 &gt; 0</code>.</div>
+    b0, b1 = minimize(badness, [-<span class="n">5</span>, <span class="n">0.25</span>]).x    <span class="c"># find the S-curve that fits best</span>
+    <span class="k">return</span> -b0 / b1                              <span class="c"># the age where it crosses half</span></code></pre>
+    <p>Run it once for every language + word + "says or understands" (with pandas <code>groupby</code>). Then throw away answers that land far outside the ages anyone measured: more than 3 months before the youngest age, or 6 months after the oldest.</p>
+    <div class="check">"mommy" in American English comes out at about 11 months. If you get something silly like 400 months, the fit went wrong for that word: skip it.</div>
   </div></div>
 
   <div class="step" data-xp="10"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>Save it <span class="t">2 min</span></h3>
+    <h3>Save your results <span class="t">2 min</span></h3>
     <pre><code>aoa_df.to_csv(<span class="s">"im-baby-analysis/data/aoa.csv"</span>, index=<span class="k">False</span>)</code></pre>
-    <p>In the real project this level is <code>scripts/build_aoa.py</code>. Compare yours with it whenever you like.</p>
+    <p>In the real project, this whole level lives in one script, <code>scripts/build_aoa.py</code>. Peek at it any time.</p>
   </div></div>
 
   <div class="quiz" data-xp="10">
-    <div class="q">Your AoA for "dog" is 15.3 months. What does that mean?</div>
+    <div class="q">You worked out that the age for "dog" is 15.3 months. What does that mean?</div>
     <button data-ok="0">Every baby says "dog" at 15.3 months</button>
     <button data-ok="1">Half of babies say "dog" by 15.3 months</button>
-    <button data-ok="0">The average baby has said "dog" 15.3 times</button>
-    <div class="why">It's the 50% crossing of the fitted curve. Some babies say it at 11 months, some at 22.</div>
+    <button data-ok="0">A baby says "dog" 15.3 times a month</button>
+    <div class="why">It's the halfway point. Some babies say it at 11 months, some at 22.</div>
   </div>
 </div></section>
 
 <!-- ===================== LEVEL 3 ===================== -->
 <section class="level" data-level="3" data-icon="🐍" data-title="Sort the words">
-<header><span class="num">3</span><h2>🐍 Sort the words into teams</h2><div class="meta"><b>~40 min</b><br>4 steps</div></header>
+<header><span class="num">3</span><h2>🐍 Sort the words and pack them up for the game</h2><div class="meta"><b>~40 min</b><br>4 steps</div></header>
 <div class="body">
-  <div class="mission"><b>Mission:</b> label every word with a part of speech, line up adult frequencies, and build the one JSON file the game will eat.</div>
+  <div class="mission"><b>Goal:</b> label each word with its kind (noun, verb…), add how common it is for adults, and save everything in one file the game can read.</div>
 
   <div class="step" data-xp="20"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>Five teams of words <span class="t">10 min</span></h3>
-    <p>Join <code>slices/networks/</code> to get each word's checklist category, then group categories into five classes. These are the colors you'll see everywhere in the game:</p>
+    <h3>Five kinds of words, five colors <span class="t">10 min</span></h3>
+    <p>The checklists already sort words into groups like "animals" and "action words". Combine those groups into five kinds. Each kind gets its own color in the game:</p>
     <table>
-      <tr><th>Class #</th><th>Name</th><th>CDI categories</th><th>Color</th></tr>
-      <tr><td>0</td><td>Nouns</td><td>animals, body parts, food, toys…</td><td style="color:var(--blue)">■ blue</td></tr>
-      <tr><td>1</td><td>Verbs</td><td>action words</td><td style="color:var(--orange)">■ orange</td></tr>
-      <tr><td>4</td><td>Adjectives</td><td>descriptive words</td><td style="color:var(--purple)">■ purple</td></tr>
-      <tr><td>2</td><td>Function words</td><td>pronouns, question words, prepositions, articles, helping verbs, connecting words</td><td style="color:var(--green)">■ green</td></tr>
-      <tr><td>3</td><td>Sounds &amp; routines</td><td>sound effects, animal sounds, games &amp; routines</td><td style="color:var(--pink)">■ pink</td></tr>
+      <tr><th>Number</th><th>Kind</th><th>Examples</th><th>Color</th></tr>
+      <tr><td>0</td><td>Nouns</td><td>dog, ball, banana, mommy</td><td style="color:var(--blue)">■ blue</td></tr>
+      <tr><td>1</td><td>Verbs</td><td>eat, sleep, go</td><td style="color:var(--orange)">■ orange</td></tr>
+      <tr><td>4</td><td>Adjectives</td><td>big, hot, dirty</td><td style="color:var(--purple)">■ purple</td></tr>
+      <tr><td>2</td><td>Function words</td><td>the, in, my, what, and</td><td style="color:var(--green)">■ green</td></tr>
+      <tr><td>3</td><td>Sounds &amp; routines</td><td>moo, woof, bye-bye, peekaboo</td><td style="color:var(--pink)">■ pink</td></tr>
     </table>
-    <p class="fun">Yes, adjectives are #4 even though they display third. They were added later. Real projects are messy. Embrace it.</p>
+    <p class="fun">Why is adjectives number 4 and not 2? It was added last. Real projects are a bit messy. That's fine.</p>
   </div></div>
 
   <div class="step" data-xp="15"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>Join adult frequency ranks <span class="t">10 min</span></h3>
-    <p>Read each <code>xx_50k.txt</code> (format: <code>word count</code> per line), rank by count, and match each checklist word to its first clean spelling. Skip multiword items like "night night".</p>
-    <div class="check">In American English, "the" is the 3rd most common adult word, yet babies say it at about 28 months. That contrast is a headline in the data section.</div>
+    <h3>Add how common each word is for adults <span class="t">10 min</span></h3>
+    <p>Open each language's FrequencyWords file (for example <code>en_50k.txt</code>). Line 1 is the most common word, line 2 the next, and so on. That line number is the word's <b>rank</b>. Look up each checklist word and note its rank. Skip two-word items like "night night".</p>
+    <div class="check">In American English, "the" is the 3rd most common word for adults, but babies don't say it until about 28 months. That big difference becomes one of the charts.</div>
   </div></div>
 
   <div class="step" data-xp="25"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>Build <code>story_data.json</code> <span class="t">15 min</span></h3>
-    <p>One list per language, sorted by age. Each word is a small list, because lists are smaller than dicts once you have 21,000 of them:</p>
-    <pre><code>[meaning, word, class, age_says, age_understands, cross_language_median, adult_freq_rank, english]
+    <h3>Pack everything into <code>story_data.json</code> <span class="t">15 min</span></h3>
+    <p>A <b>JSON</b> file is a text file that stores lists and labels. Both Python and web pages can read it. For each language, make a list of words sorted by age. Each word is a short list of 8 things, always in the same order:</p>
+    <pre><code>[idea, word, kind, age_says, age_understands, typical_age_everywhere, adult_rank, english]
 [<span class="s">"eye"</span>, <span class="s">"ojos"</span>, <span class="n">0</span>, <span class="n">18.6</span>, <span class="n">13.9</span>, <span class="n">18.4</span>, <span class="n">512</span>, <span class="s">"eyes"</span>]</code></pre>
-    <p>Get the English from <code>wordbank/raw_data/&lt;language&gt;/[*].csv</code> (the <code>gloss</code> column), and hand-fix singular/plural mismatches with a small dictionary. Keep only languages with 300+ words: that's the game's 36.</p>
-    <div class="check"><code>json.load(open("story_data.json"))["data"]["Spanish (Mexican)"][0]</code> returns one tidy little list.</div>
-    <details><summary>Why lists and not dicts?</summary><div>21,000 rows × 8 keys repeated = megabytes of the word <code>"age_says"</code>. Your page has to download this. Lists keep it lean. You'll read them in JavaScript as <code>r[3]</code>, which is exactly like <code>row[3]</code> in Python.</div></details>
+    <p>Take the English from the checklist files in <code>wordbank/raw_data</code> (the column called <code>gloss</code>). Fix singular/plural mix-ups by hand. Keep only languages with 300 or more words. That leaves 36.</p>
+    <div class="check">Opening the file in Python and looking at the first Mexican Spanish word gives you one short list like the example.</div>
+    <details><summary>Why short lists instead of labeled ones?</summary><div>There are 21,000 words. Writing a label like <code>"age_says"</code> next to every single number would make the file huge, and the page has to download it. Short lists keep it small.</div></details>
   </div></div>
 
   <div class="step" data-xp="25"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>Boss fight: weighted log odds <span class="t">15 min</span></h3>
-    <p>Which early words are most <i>typical</i> of each language? Use weighted log odds with an informative Dirichlet prior (Monroe, Colaresi &amp; Quinn, 2008). Counts = share of kids saying each word (averaged up to 48 months) × 1,000, so every language weighs the same. Compare each language with the other 35.</p>
+    <h3>Bonus boss: each language's "typical" words <span class="t">15 min</span></h3>
+    <p>Which words do babies in one language say <b>much more</b> than babies everywhere else? A method called <b>weighted log odds</b> scores this. A high score means "said a lot more here than elsewhere, and not just by luck". A very negative score means "said a lot less here".</p>
     <pre><code><span class="k">def</span> weighted_log_odds(yi, yj, alpha):
+    <span class="c"># yi: counts for this language, yj: counts for all other languages, alpha: a gentle starting guess</span>
     ni, nj, a0 = yi.sum(), yj.sum(), alpha.sum()
     delta = (np.log((yi + alpha) / (ni + a0 - yi - alpha))
              - np.log((yj + alpha) / (nj + a0 - yj - alpha)))
-    <span class="k">return</span> delta / np.sqrt(<span class="n">1</span> / (yi + alpha) + <span class="n">1</span> / (yj + alpha))   <span class="c"># z-score</span></code></pre>
-    <p>Two filters keep it honest: only meanings on 20+ checklists, and only words a checklist tracked to 24+ months (otherwise infant-only items look "rare").</p>
-    <div class="check">Turkish's top words include <i>abla</i> (big sister) and <i>abi</i> (big brother). If you see that, you've won the Python half. 🎉</div>
+    <span class="k">return</span> delta / np.sqrt(<span class="n">1</span> / (yi + alpha) + <span class="n">1</span> / (yj + alpha))   <span class="c"># the score</span></code></pre>
+    <p>To keep it fair: give every language the same weight, only compare ideas that appear on at least 20 checklists, and only use words that were asked about until at least 24 months.</p>
+    <div class="check">For Turkish, the top words include <i>abla</i> (big sister) and <i>abi</i> (big brother). If you see those, the data half is done! 🎉</div>
   </div></div>
 </div></section>
 
 <!-- ===================== LEVEL 4 ===================== -->
-<section class="level" data-level="4" data-icon="🧱" data-title="HTML in 15 minutes">
-<header><span class="num">4</span><h2>🧱 HTML: it's just nested boxes</h2><div class="meta"><b>~25 min</b><br>3 steps + playground</div></header>
+<section class="level" data-level="4" data-icon="🧱" data-title="HTML: the page">
+<header><span class="num">4</span><h2>🧱 HTML: what a web page is made of</h2><div class="meta"><b>~25 min</b><br>3 steps + playground</div></header>
 <div class="body">
-  <div class="mission"><b>Mission:</b> understand HTML well enough to read the game's page. Think of HTML as a nested dict of boxes: each <b>tag</b> opens a box, its matching <code>&lt;/tag&gt;</code> closes it.</div>
+  <div class="mission"><b>Goal:</b> learn just enough HTML to read and build the page. HTML is boxes inside boxes. You open a box with <code>&lt;div&gt;</code> and close it with <code>&lt;/div&gt;</code>. Whatever is between them goes in the box.</div>
 
   <div class="step" data-xp="15"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>The six tags you actually need <span class="t">5 min</span></h3>
+    <h3>The few tags you need <span class="t">5 min</span></h3>
+    <p>A <b>tag</b> is a word in angle brackets that says what kind of box it is.</p>
     <table>
-      <tr><th>Tag</th><th>What it is</th><th>Python brain says</th></tr>
-      <tr><td><code>&lt;div&gt;</code></td><td>a generic box</td><td>a dict with no special meaning</td></tr>
-      <tr><td><code>&lt;section&gt;</code></td><td>a chapter of the page</td><td>a dict with a label</td></tr>
-      <tr><td><code>&lt;h2&gt;</code> <code>&lt;p&gt;</code></td><td>heading, paragraph</td><td>strings</td></tr>
-      <tr><td><code>&lt;button&gt;</code></td><td>clickable thing</td><td>a function trigger</td></tr>
-      <tr><td><code>&lt;canvas&gt;</code></td><td>a blank grid of pixels you draw on</td><td>a numpy array for an image</td></tr>
-      <tr><td><code>&lt;script&gt;</code> <code>&lt;style&gt;</code></td><td>where the JavaScript and CSS live</td><td>imports</td></tr>
+      <tr><th>Tag</th><th>What it makes</th></tr>
+      <tr><td><code>&lt;div&gt;</code></td><td>A plain box</td></tr>
+      <tr><td><code>&lt;section&gt;</code></td><td>A big box for one part of the page</td></tr>
+      <tr><td><code>&lt;h2&gt;</code> and <code>&lt;p&gt;</code></td><td>A heading, and a paragraph of text</td></tr>
+      <tr><td><code>&lt;button&gt;</code></td><td>A button you can click</td></tr>
+      <tr><td><code>&lt;canvas&gt;</code></td><td>A blank drawing area (the game is drawn here)</td></tr>
+      <tr><td><code>&lt;style&gt;</code> and <code>&lt;script&gt;</code></td><td>Where the looks (CSS) and the moving parts (JavaScript) go</td></tr>
     </table>
-    <p><b>Attributes</b> go inside the opening tag: <code>&lt;div id="hud" class="box"&gt;</code>. <code>id</code> is a unique name (like a variable). <code>class</code> is a reusable label (like a tag on many rows).</p>
+    <p>You can give a box a name: <code>&lt;div id="hud"&gt;</code>. <b>id</b> is a name used once on the page. <b>class</b> is a label you can put on many boxes: <code>&lt;div class="tag"&gt;</code>.</p>
   </div></div>
 
   <div class="step" data-xp="20"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>Play: edit a page and watch it change <span class="t">10 min</span></h3>
-    <p>Left side is code, right side is the live page. Change things. Break things. Hit <b>RUN</b>. Hit <b>RESET</b> if you nuke it.</p>
+    <h3>Try it: change a page and see what happens <span class="t">10 min</span></h3>
+    <p>The left side is the code. The right side shows the page. Change the code, then press <b>RUN</b>. If you break it, press <b>RESET</b>.</p>
     <div class="play" data-start="pg-html"><div class="ph"><b>PLAYGROUND</b><span class="sp"></span><button class="btn run" type="button">▶ RUN</button><button class="btn reset" type="button">RESET</button></div><div class="pg"><textarea spellcheck="false" wrap="off" aria-label="Code"></textarea><iframe title="Result" sandbox="allow-scripts"></iframe></div>
-    <div class="goal"><b>Your goals:</b> (1) change "I'm baby" to your name. (2) add a second <code>&lt;p&gt;</code> under the first. (3) give the button the text "SAY A WORD".</div></div>
+    <div class="goal"><b>Try these:</b> (1) change "I'm baby" to your name. (2) add another line with <code>&lt;p&gt;Hello!&lt;/p&gt;</code>. (3) change the button text to "SAY A WORD".</div></div>
   </div></div>
 
   <div class="step" data-xp="10"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>Create your real <code>index.html</code> <span class="t">5 min</span></h3>
-    <p>In VS Code, make <code>template.html</code> in your project root. Paste the playground's skeleton. Right-click → <b>Open with Live Server</b>.</p>
-    <div class="check">Your browser opens <code>http://127.0.0.1:5500/template.html</code> and shows your page. Every save refreshes it.</div>
+    <h3>Make your own page file <span class="t">5 min</span></h3>
+    <p>In VS Code, make a new file called <code>template.html</code> in the <code>im-baby</code> folder. Copy the code from the playground into it and save. Then right-click the file and pick <b>Open with Live Server</b>.</p>
+    <div class="check">Your browser opens and shows your page. When you save the file again, the page updates by itself.</div>
   </div></div>
 
   <div class="quiz" data-xp="10">
-    <div class="q">You want five word tags to look the same. Do you give them the same <code>id</code> or the same <code>class</code>?</div>
-    <button data-ok="0">Same id</button>
-    <button data-ok="1">Same class</button>
-    <div class="why">An id must be unique on the page, like a primary key. A class is a shared label you can put on as many elements as you like.</div>
+    <div class="q">You want five word labels to look exactly the same. What do you give them?</div>
+    <button data-ok="0">The same id</button>
+    <button data-ok="1">The same class</button>
+    <div class="why">An id is for one box only. A class can go on as many boxes as you like.</div>
   </div>
 </div></section>
 
 <!-- ===================== LEVEL 5 ===================== -->
-<section class="level" data-level="5" data-icon="🎨" data-title="CSS makes it pixel">
+<section class="level" data-level="5" data-icon="🎨" data-title="CSS: the looks">
 <header><span class="num">5</span><h2>🎨 CSS: make it look like a video game</h2><div class="meta"><b>~30 min</b><br>3 steps + playground</div></header>
 <div class="body">
-  <div class="mission"><b>Mission:</b> style boxes so they look like a retro HUD. CSS is a list of rules: <b>which elements</b> (selector) + <b>what to change</b> (properties). It's basically <code>df.loc[selector, "color"] = "gold"</code>.</div>
+  <div class="mission"><b>Goal:</b> change colors, sizes and borders. CSS is a list of rules. Each rule says <b>which boxes</b> and <b>what to change</b>.</div>
 
   <div class="step" data-xp="15"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>Selectors are filters <span class="t">5 min</span></h3>
-    <pre><code>p { color: white; }               <span class="c">/* every &lt;p&gt;                         */</span>
-.box { border: 4px solid black; }  <span class="c">/* everything with class="box"         */</span>
-#hud { position: fixed; top: 0; }  <span class="c">/* the one element with id="hud"       */</span>
-.box p { font-size: 18px; }       <span class="c">/* &lt;p&gt; inside a .box  (nested filter)  */</span></code></pre>
-    <p><b>Variables</b> live in <code>:root</code> and you use them with <code>var()</code>. The game keeps its five word colors there, so changing one color updates the whole page:</p>
-    <pre><code>:root { --c-noun: #4a8fe0; --c-verb: #f08a3c; }
-.tag.noun { border-color: var(--c-noun); }</code></pre>
+    <h3>How a CSS rule works <span class="t">5 min</span></h3>
+    <pre><code>p { color: white; }               <span class="c">/* every paragraph: white text            */</span>
+.box { border: 4px solid black; }  <span class="c">/* every box with class "box": a border   */</span>
+#hud { position: fixed; top: 0; }  <span class="c">/* the box named "hud": stuck to the top  */</span></code></pre>
+    <p>A dot <code>.</code> means "class". A hash <code>#</code> means "id". Inside the curly brackets: what to change, a colon, the new value, a semicolon.</p>
+    <p>You can save a color once and reuse it everywhere. Change it in one place and the whole page updates:</p>
+    <pre><code>:root { --noun-color: #4a8fe0; }
+.noun { color: var(--noun-color); }</code></pre>
   </div></div>
 
   <div class="step" data-xp="25"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>Play: build the "WORDS I SAY" box <span class="t">15 min</span></h3>
+    <h3>Try it: build the "WORDS I SAY" box <span class="t">15 min</span></h3>
     <div class="play" data-start="pg-css"><div class="ph"><b>PLAYGROUND</b><span class="sp"></span><button class="btn run" type="button">▶ RUN</button><button class="btn reset" type="button">RESET</button></div><div class="pg"><textarea spellcheck="false" wrap="off" aria-label="Code"></textarea><iframe title="Result" sandbox="allow-scripts"></iframe></div>
-    <div class="goal"><b>Your goals:</b> (1) make the big number gold (<code>#ffcf4a</code>). (2) add a "Sounds &amp; routines" row with pink <code>#e87ba4</code>. (3) change <code>border: 4px</code> to <code>8px</code> and feel the chunkiness.</div></div>
+    <div class="goal"><b>Try these:</b> (1) make the big number gold: change <code>color: white</code> in <code>.big</code> to <code>color: #ffcf4a</code>. (2) copy one of the colored rows and make a pink "Sounds &amp; routines" row with <code>#e87ba4</code>. (3) change <code>4px</code> to <code>8px</code> and watch the border get chunky.</div></div>
   </div></div>
 
   <div class="step" data-xp="15"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>Three pixel-art tricks <span class="t">10 min</span></h3>
-    <p><b>1. Crisp scaling.</b> Draw tiny, scale up, don't blur: <code>image-rendering: pixelated;</code> on the canvas.</p>
-    <p><b>2. Chunky borders.</b> A thick dark border plus an inner light one: <code>border: 4px solid #0b0f22; box-shadow: inset 0 0 0 3px #7884c9;</code></p>
-    <p><b>3. A readable pixel font.</b> The game uses Pixelify Sans for text and Silkscreen for digits (Pixelify's "2" looks like an "8"). <code>@font-face</code> with a <code>unicode-range</code> lets one font borrow another's numbers:</p>
+    <h3>Three tricks for the pixel look <span class="t">10 min</span></h3>
+    <p><b>1. Sharp pixels.</b> When the game is made bigger, this stops it from going blurry: <code>image-rendering: pixelated;</code></p>
+    <p><b>2. Chunky borders.</b> A thick dark border plus a thin light line inside: <code>border: 4px solid #0b0f22; box-shadow: inset 0 0 0 3px #7884c9;</code></p>
+    <p><b>3. A pixel font you can still read.</b> The game uses one font for letters (Pixelify Sans) and borrows the numbers from another (Silkscreen), because the first font's "2" looks like an "8". Copy this pattern:</p>
     <pre><code>@font-face { font-family: "Pixel"; src: url(Pixelify.woff); }
-@font-face { font-family: "Pixel"; src: url(Silkscreen.woff); unicode-range: U+0030-0039; }</code></pre>
-    <div class="check">Your page uses the pixel font and numbers like 12 and 28 are unmistakable.</div>
+@font-face { font-family: "Pixel"; src: url(Silkscreen.woff); unicode-range: U+0030-0039; }  <span class="c">/* numbers only */</span></code></pre>
+    <div class="check">Your page uses the pixel font, and numbers like 12 and 28 are easy to read.</div>
   </div></div>
 </div></section>
 
 <!-- ===================== LEVEL 6 ===================== -->
-<section class="level" data-level="6" data-icon="⚡" data-title="JavaScript for Python people">
-<header><span class="num">6</span><h2>⚡ JavaScript for Python people</h2><div class="meta"><b>~40 min</b><br>3 steps + playground</div></header>
+<section class="level" data-level="6" data-icon="⚡" data-title="JavaScript basics">
+<header><span class="num">6</span><h2>⚡ JavaScript: if you know a bit of Python, you know most of this</h2><div class="meta"><b>~40 min</b><br>3 steps + playground</div></header>
 <div class="body">
-  <div class="mission"><b>Mission:</b> translate your Python brain into JavaScript. Good news: about 80% maps one-to-one. Keep this table open in a tab forever.</div>
+  <div class="mission"><b>Goal:</b> learn the JavaScript you need by comparing it with Python. Most things work the same way with slightly different spelling. Keep this table open while you work.</div>
 
   <div class="step" data-xp="20"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>The Rosetta Stone <span class="t">10 min</span></h3>
+    <h3>Python vs. JavaScript, side by side <span class="t">10 min</span></h3>
     <table>
-      <tr><th>Python</th><th>JavaScript</th><th>Gotcha</th></tr>
-      <tr><td><code>x = 5</code></td><td><code>let x = 5;</code> or <code>const x = 5;</code></td><td>Use <code>const</code> unless you'll reassign it.</td></tr>
-      <tr><td><code>[1, 2, 3]</code></td><td><code>[1, 2, 3]</code></td><td>Called an array. Same thing.</td></tr>
-      <tr><td><code>{"a": 1}</code></td><td><code>{ a: 1 }</code></td><td>Called an object. Read with <code>o.a</code> or <code>o["a"]</code>.</td></tr>
-      <tr><td><code>None</code> / <code>True</code></td><td><code>null</code> / <code>true</code></td><td>Lowercase.</td></tr>
-      <tr><td><code>len(xs)</code></td><td><code>xs.length</code></td><td>A property, no brackets.</td></tr>
-      <tr><td><code>print(x)</code></td><td><code>console.log(x)</code></td><td>Shows in the F12 console.</td></tr>
-      <tr><td><code>f"Age {t}"</code></td><td><code>`Age ${t}`</code></td><td>Backticks, not quotes.</td></tr>
-      <tr><td><code>def f(r): return r[3]</code></td><td><code>const f = (r) =&gt; r[3];</code></td><td>"Arrow function". Like a lambda that can be long.</td></tr>
-      <tr><td><code>[r for r in rows if r[3] &lt;= t]</code></td><td><code>rows.filter((r) =&gt; r[3] &lt;= t)</code></td><td>No comprehensions; chain methods instead.</td></tr>
-      <tr><td><code>[f(r) for r in rows]</code></td><td><code>rows.map(f)</code></td><td></td></tr>
-      <tr><td><code>for r in rows:</code></td><td><code>for (const r of rows) { }</code></td><td>Curly braces, not indentation.</td></tr>
-      <tr><td><code>a == b</code></td><td><code>a === b</code></td><td>Always use three equals signs. <code>"5" == 5</code> is true in JS. Chaos.</td></tr>
-      <tr><td><code>json.loads(s)</code></td><td><code>JSON.parse(s)</code></td><td></td></tr>
+      <tr><th>Python</th><th>JavaScript</th><th>Remember</th></tr>
+      <tr><td><code>x = 5</code></td><td><code>const x = 5;</code></td><td>Use <code>let</code> instead of <code>const</code> if the value will change later.</td></tr>
+      <tr><td><code>[1, 2, 3]</code></td><td><code>[1, 2, 3]</code></td><td>Exactly the same.</td></tr>
+      <tr><td><code>{"a": 1}</code></td><td><code>{ a: 1 }</code></td><td>Get the value with <code>o.a</code>.</td></tr>
+      <tr><td><code>None</code>, <code>True</code></td><td><code>null</code>, <code>true</code></td><td>Lowercase.</td></tr>
+      <tr><td><code>len(xs)</code></td><td><code>xs.length</code></td><td>No brackets.</td></tr>
+      <tr><td><code>print(x)</code></td><td><code>console.log(x)</code></td><td>Shows up in the console (F12).</td></tr>
+      <tr><td><code>f"Age {t}"</code></td><td><code>`Age ${t}`</code></td><td>Use backticks <code>`</code>, not quotes.</td></tr>
+      <tr><td><code>def f(r): return r[3]</code></td><td><code>const f = (r) =&gt; r[3];</code></td><td>The arrow <code>=&gt;</code> means "gives back".</td></tr>
+      <tr><td><code>[r for r in rows if r[3] &lt;= t]</code></td><td><code>rows.filter((r) =&gt; r[3] &lt;= t)</code></td><td><code>filter</code> keeps only the items you want.</td></tr>
+      <tr><td><code>for r in rows:</code></td><td><code>for (const r of rows) { }</code></td><td>Curly brackets instead of indenting.</td></tr>
+      <tr><td><code>a == b</code></td><td><code>a === b</code></td><td>Always use three equals signs.</td></tr>
+      <tr><td><code>and</code>, <code>or</code>, <code>not</code></td><td><code>&amp;&amp;</code>, <code>||</code>, <code>!</code></td><td></td></tr>
     </table>
   </div></div>
 
   <div class="step" data-xp="25"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>Play: count a baby's words like pandas would <span class="t">15 min</span></h3>
-    <p>This playground has real data for six Mexican Spanish words. Same format as your <code>story_data.json</code>.</p>
+    <h3>Try it: count a baby's words <span class="t">15 min</span></h3>
+    <p>This uses real data for six Mexican Spanish words, in the same format as your <code>story_data.json</code>.</p>
     <div class="play" data-start="pg-js"><div class="ph"><b>PLAYGROUND</b><span class="sp"></span><button class="btn run" type="button">▶ RUN</button><button class="btn reset" type="button">RESET</button></div><div class="pg"><textarea spellcheck="false" wrap="off" aria-label="Code"></textarea><iframe title="Result" sandbox="allow-scripts"></iframe></div>
-    <div class="goal"><b>Your goals:</b> (1) change <code>t</code> to 24 and re-run. (2) make it also print how many are nouns (class 0). (3) print the words sorted by age, oldest last (hint: <code>.sort((a, b) =&gt; a[3] - b[3])</code>).</div></div>
+    <div class="goal"><b>Try these:</b> (1) change <code>t = 18</code> to <code>t = 24</code> and press RUN. More words! (2) change it to <code>t = 10</code>. No words. (3) Hard one: print only the nouns. Hint: add <code>&amp;&amp; r[2] === 0</code> inside the filter.</div></div>
   </div></div>
 
   <div class="step" data-xp="15"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>The one new idea: events <span class="t">10 min</span></h3>
-    <p>Python scripts run top to bottom and exit. A web page <b>waits</b>, and runs your functions when something happens: a scroll, a click, a key. You "subscribe" with <code>addEventListener</code>:</p>
+    <h3>The big new idea: the page waits for you <span class="t">10 min</span></h3>
+    <p>A Python script runs from top to bottom and stops. A web page stays open and <b>waits</b>. When you scroll or click, it runs the code you attached to that action.</p>
     <pre><code>window.addEventListener(<span class="s">"scroll"</span>, () =&gt; {
-  console.log(<span class="s">"you scrolled to"</span>, window.scrollY);
-});
-document.getElementById(<span class="s">"counts"</span>).addEventListener(<span class="s">"click"</span>, openWordList);</code></pre>
-    <p class="fun">This is the entire secret of the game: <b>scroll event → compute age → redraw</b>. Everything else is decoration.</p>
+  console.log(<span class="s">"you scrolled to"</span>, window.scrollY);   <span class="c">// runs every time you scroll</span>
+});</code></pre>
+    <p class="fun">That's the whole secret of the game: <b>you scroll → the code works out the baby's age → it redraws the picture.</b></p>
   </div></div>
 
   <div class="quiz" data-xp="10">
-    <div class="q">Python: <code>said = [r for r in rows if r[3] &lt;= t]</code>. JavaScript?</div>
+    <div class="q">In Python: <code>said = [r for r in rows if r[3] &lt;= t]</code>. Which is the JavaScript version?</div>
     <button data-ok="0"><code>const said = [r for r of rows if r[3] &lt;= t];</code></button>
     <button data-ok="1"><code>const said = rows.filter((r) =&gt; r[3] &lt;= t);</code></button>
     <button data-ok="0"><code>const said = rows.map((r) =&gt; r[3] &lt;= t);</code></button>
-    <div class="why"><code>filter</code> keeps rows where the function returns true. <code>map</code> would give you a list of true/false values instead.</div>
+    <div class="why"><code>filter</code> keeps the items that pass the test. That's what the Python line does too.</div>
   </div>
 </div></section>
 
 <!-- ===================== LEVEL 7 ===================== -->
-<section class="level" data-level="7" data-icon="🐍" data-title="Feed the data in">
-<header><span class="num">7</span><h2>🐍 Feed the data into the page</h2><div class="meta"><b>~15 min</b><br>2 steps</div></header>
+<section class="level" data-level="7" data-icon="🐍" data-title="Put the data in the page">
+<header><span class="num">7</span><h2>🐍 Put your data into the page</h2><div class="meta"><b>~15 min</b><br>2 steps</div></header>
 <div class="body">
-  <div class="mission"><b>Mission:</b> get your JSON into the web page. The trick: a <b>placeholder</b> in the HTML, and a 6-line Python script that swaps it for the real data. Your comfort zone, in disguise.</div>
+  <div class="mission"><b>Goal:</b> get your data file inside the web page. You'll leave a blank spot in the page, and a tiny Python script will fill it in.</div>
 
   <div class="step" data-xp="15"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>Put a placeholder in <code>template.html</code> <span class="t">3 min</span></h3>
+    <h3>Leave a blank spot in <code>template.html</code> <span class="t">3 min</span></h3>
+    <p>Add this near the bottom of the file. <code>__DATA__</code> is a placeholder: the script will swap it for your real data.</p>
     <pre><code>&lt;script&gt;
   const DATA = __DATA__;
 &lt;/script&gt;</code></pre>
   </div></div>
 
   <div class="step" data-xp="20"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>Write <code>build.py</code> <span class="t">10 min</span></h3>
+    <h3>Write the filler script, <code>build.py</code> <span class="t">10 min</span></h3>
+    <p>It reads the template, reads your data, swaps the placeholder for the data, and saves the result as <code>index.html</code>.</p>
     <pre><code><span class="k">import</span> json
-t = open(<span class="s">"template.html"</span>).read()
-d = json.load(open(<span class="s">"im-baby-analysis/data/story_data.json"</span>))
-d[<span class="s">"lo"</span>] = json.load(open(<span class="s">"im-baby-analysis/data/log_odds.json"</span>))
+t = open(<span class="s">"template.html"</span>).read()                                     <span class="c"># the page with the blank spot</span>
+d = json.load(open(<span class="s">"im-baby-analysis/data/story_data.json"</span>))           <span class="c"># your word data</span>
+d[<span class="s">"lo"</span>] = json.load(open(<span class="s">"im-baby-analysis/data/log_odds.json"</span>))    <span class="c"># the "typical words"</span>
 s = json.dumps(d, ensure_ascii=<span class="k">False</span>, separators=(<span class="s">","</span>, <span class="s">":"</span>)).replace(<span class="s">"&lt;/"</span>, <span class="s">"&lt;\\/"</span>)
-open(<span class="s">"index.html"</span>, <span class="s">"w"</span>).write(t.replace(<span class="s">"__DATA__"</span>, s))</code></pre>
-    <p>Run <code>python build.py</code>, open <code>index.html</code> with Live Server, then type <code>DATA.langs</code> in the console.</p>
-    <div class="check">The console lists 36 languages. Your Python output now lives inside a web page.</div>
-    <details><summary>Why the weird <code>.replace("&lt;/", "&lt;\\/")</code>?</summary><div>If any word in your data contained <code>&lt;/script&gt;</code>, the browser would think your script ended right there. Escaping the slash prevents that. Paranoia pays, again.</div></details>
-    <details><summary>Golden rule from here on</summary><div>Edit <code>template.html</code>, never <code>index.html</code>. <code>index.html</code> gets overwritten every time you run <code>build.py</code>.</div></details>
+open(<span class="s">"index.html"</span>, <span class="s">"w"</span>).write(t.replace(<span class="s">"__DATA__"</span>, s))           <span class="c"># save the filled-in page</span></code></pre>
+    <p>Run it in the terminal with <code>python3 build.py</code>. Open <code>index.html</code> with Live Server. In the console, type <code>DATA.langs</code>.</p>
+    <div class="check">The console shows a list of 36 languages. Your data is inside the page.</div>
+    <details><summary>The one rule to remember from now on</summary><div>Always edit <code>template.html</code>. Never edit <code>index.html</code>. Every time you run <code>build.py</code>, <code>index.html</code> is rebuilt from the template, and changes made straight to it are lost.</div></details>
   </div></div>
 </div></section>
 
 <!-- ===================== LEVEL 8 ===================== -->
-<section class="level" data-level="8" data-icon="⚡" data-title="Draw a pixel world">
-<header><span class="num">8</span><h2>⚡ Draw a pixel world on a canvas</h2><div class="meta"><b>~40 min</b><br>3 steps + playground</div></header>
+<section class="level" data-level="8" data-icon="⚡" data-title="Draw the pixel world">
+<header><span class="num">8</span><h2>⚡ Draw the pixel world</h2><div class="meta"><b>~40 min</b><br>3 steps + playground</div></header>
 <div class="body">
-  <div class="mission"><b>Mission:</b> draw the sky, the ground and a tiny baby. The canvas is a numpy-array-shaped grid you paint with rectangles.</div>
+  <div class="mission"><b>Goal:</b> draw the sky, the ground and a little baby, using only colored rectangles.</div>
 
   <div class="step" data-xp="15"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>The low-res trick <span class="t">5 min</span></h3>
-    <p>The game draws on a <b>tiny hidden canvas</b> (around 300 × 200 "art pixels"), then copies it onto the big visible canvas scaled up 4×, with smoothing turned off. That's what makes it look like a real retro game instead of a blurry one.</p>
-    <pre><code>const lo = document.createElement(<span class="s">"canvas"</span>);   <span class="c">// tiny, never shown</span>
-const g = lo.getContext(<span class="s">"2d"</span>);
-<span class="c">// ...draw on g with fillRect...</span>
-ctx.imageSmoothingEnabled = <span class="k">false</span>;           <span class="c">// ctx = the big visible canvas</span>
-ctx.drawImage(lo, <span class="n">0</span>, <span class="n">0</span>, lo.width * P, lo.height * P);   <span class="c">// P = 4</span></code></pre>
+    <h3>The trick behind the pixel look <span class="t">5 min</span></h3>
+    <p>The game draws a <b>tiny</b> picture first, then blows it up 4 times bigger without smoothing it. Each tiny dot becomes a chunky square. That's what makes it look like an old video game.</p>
+    <pre><code>const lo = document.createElement(<span class="s">"canvas"</span>);   <span class="c">// a tiny drawing area nobody sees</span>
+const g = lo.getContext(<span class="s">"2d"</span>);                 <span class="c">// the "pen" for drawing on it</span>
+<span class="c">// ...draw the picture here...</span>
+ctx.imageSmoothingEnabled = <span class="k">false</span>;               <span class="c">// don't blur when making it bigger</span>
+ctx.drawImage(lo, <span class="n">0</span>, <span class="n">0</span>, lo.width * P, lo.height * P);  <span class="c">// copy it, P times bigger</span></code></pre>
   </div></div>
 
   <div class="step" data-xp="30"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>Play: paint the baby <span class="t">20 min</span></h3>
-    <p><code>R(x, y, w, h, color)</code> fills one rectangle. That's the only drawing tool the whole game needs.</p>
+    <h3>Try it: draw the baby <span class="t">20 min</span></h3>
+    <p>The only drawing tool is <code>R(x, y, width, height, color)</code>. It fills one rectangle. <code>x</code> counts from the left edge, <code>y</code> counts down from the top.</p>
     <div class="play" data-start="pg-canvas"><div class="ph"><b>PLAYGROUND</b><span class="sp"></span><button class="btn run" type="button">▶ RUN</button><button class="btn reset" type="button">RESET</button></div><div class="pg"><textarea spellcheck="false" wrap="off" aria-label="Code"></textarea><iframe title="Result" sandbox="allow-scripts"></iframe></div>
-    <div class="goal"><b>Your goals:</b> (1) give the baby a hat. (2) add a cloud in the sky. (3) change <code>P</code> from 6 to 3 and see why the low-res trick matters.</div></div>
+    <div class="goal"><b>Try these:</b> (1) give the baby a hat: add <code>R(27, 16, 6, 2, "#e5534b");</code>. (2) add a white cloud in the sky. (3) change <code>P = 6</code> to <code>P = 3</code> and see the baby shrink.</div></div>
   </div></div>
 
   <div class="step" data-xp="15"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>Make the world wider than the screen <span class="t">10 min</span></h3>
-    <p>Each month of life is <code>M = 56</code> art pixels wide. A word said at 18 months lives at <code>x = 18 * M</code>. A <b>camera</b> offset <code>cam</code> slides the world left as the baby grows: draw everything at <code>x - cam</code>.</p>
-    <div class="check">You understand that the baby stays still on screen while the world scrolls past. (Mario does the same thing.)</div>
+    <h3>A world wider than the screen <span class="t">10 min</span></h3>
+    <p>Each month of the baby's life takes up 56 tiny pixels of width. A word learned at 18 months sits at 18 × 56. As the baby grows, the whole world slides to the left while the baby stays in the same spot on the screen.</p>
+    <div class="check">You get the idea: the baby stays still, and the world moves past it. Old Mario games work the same way.</div>
   </div></div>
 </div></section>
 
 <!-- ===================== LEVEL 9 ===================== -->
 <section class="level" data-level="9" data-icon="⚡" data-title="Scroll = grow up">
-<header><span class="num">9</span><h2>⚡ Scroll down, grow up</h2><div class="meta"><b>~40 min</b><br>3 steps + playground</div></header>
+<header><span class="num">9</span><h2>⚡ Scroll down to grow up</h2><div class="meta"><b>~40 min</b><br>3 steps + playground</div></header>
 <div class="body">
-  <div class="mission"><b>Mission:</b> turn the scrollbar into a time machine. Scroll position → age in months → redraw.</div>
+  <div class="mission"><b>Goal:</b> make scrolling control the baby's age. Top of the page = newborn. Bottom = 3 years old.</div>
 
   <div class="step" data-xp="20"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>A tall page with a sticky stage <span class="t">10 min</span></h3>
-    <p>Make a very tall section (e.g. <code>height: 2700vh</code>, 27 screens) and put the canvas inside a <code>position: sticky; top: 0; height: 100vh</code> box. The canvas stays put while the page scrolls under it. Now scroll distance is your "time" input.</p>
-    <pre><code>#game  { height: 2700vh; position: relative; }
-.stage { position: sticky; top: 0; height: 100vh; }</code></pre>
+    <h3>A very tall page with a picture that stays put <span class="t">10 min</span></h3>
+    <p>Make the page really tall (27 screens high). Put the game picture in a box that stays stuck to the screen while you scroll. You scroll a long way, but the picture never leaves the screen. How far you've scrolled becomes the baby's age.</p>
+    <pre><code>#game  { height: 2700vh; position: relative; }   <span class="c">/* 2700vh = 27 screens tall */</span>
+.stage { position: sticky; top: 0; height: 100vh; } <span class="c">/* stays stuck to the screen */</span></code></pre>
   </div></div>
 
   <div class="step" data-xp="30"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>Play: the time machine <span class="t">20 min</span></h3>
+    <h3>Try it: the time machine <span class="t">20 min</span></h3>
     <div class="play" data-start="pg-scroll"><div class="ph"><b>PLAYGROUND</b><span class="sp"></span><button class="btn run" type="button">▶ RUN</button><button class="btn reset" type="button">RESET</button></div><div class="pg"><textarea spellcheck="false" wrap="off" aria-label="Code"></textarea><iframe title="Result" sandbox="allow-scripts"></iframe></div>
-    <div class="goal"><b>Your goals:</b> scroll inside the result pane. (1) make the age go to 36 instead of 30. (2) show "LEVEL 2" once age passes 12. (3) bonus: change the bar color after 18 months.</div></div>
+    <div class="goal"><b>Try these:</b> scroll inside the right-hand side and watch the age go up. (1) change <code>T1 = 30</code> to <code>T1 = 36</code>. (2) Hard one: make the text say "LEVEL 2" once the age is past 12. Hint: <code>if (t &gt; 12) { ... }</code></div></div>
   </div></div>
 
   <div class="step" data-xp="15"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>Redraw smoothly with requestAnimationFrame <span class="t">10 min</span></h3>
-    <p>Scroll events fire dozens of times a second. Don't draw inside them. Instead: the scroll handler just updates <code>t</code>, and a loop draws at the screen's refresh rate.</p>
-    <pre><code>function loop() { draw(t); requestAnimationFrame(loop); }
+    <h3>Keep it smooth <span class="t">10 min</span></h3>
+    <p>Scrolling fires off many times a second. Don't redraw the picture every time. Instead, scrolling just updates the age, and a separate loop redraws the picture in step with the screen.</p>
+    <pre><code>function loop() { draw(t); requestAnimationFrame(loop); }   <span class="c">// redraw, then do it again next frame</span>
 requestAnimationFrame(loop);</code></pre>
-    <div class="check">Scrolling your real page moves the world, and the age counter in the corner ticks up.</div>
+    <div class="check">When you scroll your real page, the world moves and the age in the corner goes up.</div>
   </div></div>
 </div></section>
 
 <!-- ===================== LEVEL 10 ===================== -->
-<section class="level" data-level="10" data-icon="⚡" data-title="Words, HUD, word list">
-<header><span class="num">10</span><h2>⚡ Words pop up, the HUD counts them</h2><div class="meta"><b>~50 min</b><br>4 steps</div></header>
+<section class="level" data-level="10" data-icon="⚡" data-title="Words pop up">
+<header><span class="num">10</span><h2>⚡ Make words pop up and count them</h2><div class="meta"><b>~50 min</b><br>4 steps</div></header>
 <div class="body">
-  <div class="mission"><b>Mission:</b> make words appear at their age, collect them, count them by part of speech, and let the player click to see them all.</div>
+  <div class="mission"><b>Goal:</b> words appear at the age babies learn them, a box counts them, and clicking the box shows all of them.</div>
 
   <div class="step" data-xp="20"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>Word tags in the sky <span class="t">15 min</span></h3>
-    <p>Pick ~40 "featured" words. Draw each as a little label at <code>x = r[3] * M - cam</code>. When <code>t</code> passes <code>r[3]</code>, the tag flies to the baby and fades. For non-English languages, put the English (<code>r[7]</code>) in small text under the word.</p>
-    <p>Draw text on the <b>big</b> canvas, not the tiny one, so it stays sharp: <code>ctx.font = "16px Pixel"; ctx.fillText(word, x, y);</code></p>
+    <h3>Words floating in the sky <span class="t">15 min</span></h3>
+    <p>Pick about 40 words to show. Draw each one as a little label at its age (age × 56, minus how far the world has slid). When the baby reaches that age, the label flies to the baby. For languages other than English, write the English translation in small letters underneath.</p>
+    <p>Write the words on the big canvas, not the tiny one, so the letters stay sharp.</p>
   </div></div>
 
   <div class="step" data-xp="20"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>The HUD box <span class="t">10 min</span></h3>
-    <p>The HUD is plain HTML on top of the canvas (CSS <code>position: fixed</code>). Every frame:</p>
-    <pre><code>const said = S.rows.filter((r) =&gt; r[3] &lt;= t);
-const counts = [0, 0, 0, 0, 0];
-said.forEach((r) =&gt; counts[r[2]]++);         <span class="c">// like value_counts()</span>
-document.getElementById(<span class="s">"said"</span>).textContent = said.length;</code></pre>
-    <p>Label each color with its part-of-speech name, in the order nouns, verbs, adjectives, function words, sounds &amp; routines.</p>
+    <h3>The "WORDS I SAY" box <span class="t">10 min</span></h3>
+    <p>This box sits on top of the game. Each time the picture updates, it counts the words the baby can say by now, split by kind:</p>
+    <pre><code>const said = S.rows.filter((r) =&gt; r[3] &lt;= t);   <span class="c">// words learned by age t</span>
+const counts = [0, 0, 0, 0, 0];                   <span class="c">// one counter per kind of word</span>
+said.forEach((r) =&gt; counts[r[2]]++);              <span class="c">// add 1 to the right counter</span>
+document.getElementById(<span class="s">"said"</span>).textContent = said.length;   <span class="c">// show the total</span></code></pre>
+    <p>Next to each color, write its name: Nouns, Verbs, Adjectives, Function words, Sounds &amp; routines.</p>
   </div></div>
 
   <div class="step" data-xp="25"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>"See all my words" pop-up <span class="t">20 min</span></h3>
-    <p>Make the counts box a <code>&lt;button&gt;</code>. On click, fill a hidden <code>&lt;div role="dialog"&gt;</code> with five columns (one per class), each a list of <code>word · English · age</code>, and un-hide it.</p>
-    <p>Three accessibility must-dos: <b>Escape</b> closes it, focus jumps to the Close button, and the page behind can't scroll while it's open (<code>document.documentElement.style.overflow = "hidden"</code>).</p>
-    <div class="check">Clicking the counts box at 24 months shows every word said so far, grouped by part of speech. Escape closes it.</div>
+    <h3>Click to see every word <span class="t">20 min</span></h3>
+    <p>Turn the counts box into a button. When it's clicked, show a pop-up window listing every word the baby says so far, in five columns (one per kind), each with its English and age.</p>
+    <p>Make it easy to close: the Escape key closes it, there's a Close button, and the page behind it doesn't scroll while it's open.</p>
+    <div class="check">At 24 months, clicking the box shows all the words so far, sorted by kind. Escape closes it.</div>
   </div></div>
 
   <div class="step" data-xp="15"><input type="checkbox" aria-label="Done"><div class="txt">
     <h3>The thought bubble <span class="t">10 min</span></h3>
-    <p>Between 3 and 21 months, show words the baby <b>understands but can't say yet</b>: <code>r[4] &lt;= t &amp;&amp; r[3] &gt; t</code>. Headline: "I know, but can't say: N".</p>
-    <p class="fun"><code>&amp;&amp;</code> is Python's <code>and</code>. <code>||</code> is <code>or</code>. <code>!</code> is <code>not</code>. You're basically bilingual now.</p>
+    <p>Between 3 and 21 months, show a bubble with words the baby <b>understands but can't say yet</b>. In code: understood by now (<code>r[4] &lt;= t</code>) and not said yet (<code>r[3] &gt; t</code>). The heading says "I know, but can't say: " and the number of words.</p>
   </div></div>
 </div></section>
 
 <!-- ===================== LEVEL 11 ===================== -->
-<section class="level" data-level="11" data-icon="⚡" data-title="Levels, dialog, sound">
-<header><span class="num">11</span><h2>⚡ Levels, story dialog and sound</h2><div class="meta"><b>~45 min</b><br>3 steps</div></header>
+<section class="level" data-level="11" data-icon="⚡" data-title="Levels and story">
+<header><span class="num">11</span><h2>⚡ Add levels, a story and sounds</h2><div class="meta"><b>~45 min</b><br>3 steps</div></header>
 <div class="body">
-  <div class="mission"><b>Mission:</b> give the journey a story. Scenery changes per level, a dialog box narrates, and (optional) 8-bit sound effects play.</div>
+  <div class="mission"><b>Goal:</b> the scenery changes as the baby grows, a text box tells the story, and (if you like) little beeps play.</div>
 
   <div class="step" data-xp="20"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>Levels are a lookup table <span class="t">15 min</span></h3>
+    <h3>Levels are just a list <span class="t">15 min</span></h3>
     <pre><code>const LEVELS = [
-  { t: <span class="n">0</span>,  name: <span class="s">"LEVEL 1 · THE NURSERY"</span> },
-  { t: <span class="n">11</span>, name: <span class="s">"LEVEL 2 · THE GARDEN"</span> },
+  { t: <span class="n">0</span>,  name: <span class="s">"LEVEL 1 · THE NURSERY"</span> },   <span class="c">// starts at 0 months</span>
+  { t: <span class="n">11</span>, name: <span class="s">"LEVEL 2 · THE GARDEN"</span> },    <span class="c">// starts at 11 months</span>
   { t: <span class="n">18</span>, name: <span class="s">"LEVEL 3 · THE MARKET"</span> },
   { t: <span class="n">25</span>, name: <span class="s">"LEVEL 4 · THE CITY"</span> },
   { t: <span class="n">32</span>, name: <span class="s">"LEVEL 5 · THE SCHOOL"</span> },
 ];
-const level = LEVELS.filter((L) =&gt; L.t &lt;= t).pop();   <span class="c">// last one we've passed</span></code></pre>
-    <p>Use the level (or <code>t</code> directly) to choose sky colors, ground color and scenery. Blend colors between levels so transitions feel smooth.</p>
+const level = LEVELS.filter((L) =&gt; L.t &lt;= t).pop();   <span class="c">// the last level the baby has reached</span></code></pre>
+    <p>Use the level to pick the sky color, the ground and what's drawn in the background.</p>
   </div></div>
 
   <div class="step" data-xp="20"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>A dialog box that reads the data <span class="t">15 min</span></h3>
-    <p>Same idea: a list of <code>{ a, b, title, body }</code> where the dialog shows while <code>a &lt;= t &lt; b</code>. Fill the text from the data, not by hand, so it's right for all 36 languages:</p>
+    <h3>A story box that uses the real numbers <span class="t">15 min</span></h3>
+    <p>Make a list of messages, each with a start age and an end age. Show the message while the baby's age is between them. Fill in numbers from the data instead of typing them yourself, so the story is right in every language:</p>
     <pre><code>`Of my first 50 words, ${counts[0]} are nouns and only ${counts[1]} are verbs.`</code></pre>
-    <details><summary>Lesson learned the hard way</summary><div>Never hard-code a claim like "verbs wait longest" in the text. Compute it. The project's own audit caught a caption that the chart next to it contradicted.</div></details>
+    <details><summary>Tip learned the hard way</summary><div>Don't type a claim like "verbs come last" into the story yourself. Work it out from the data. Otherwise the text can end up saying something the chart next to it shows isn't true.</div></details>
   </div></div>
 
   <div class="step" data-xp="15"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>Bonus: 8-bit sound in 10 lines <span class="t">15 min</span></h3>
+    <h3>Bonus: retro beeps <span class="t">15 min</span></h3>
+    <p>This makes a short old-video-game beep. Copy it as is.</p>
     <pre><code>const ac = new AudioContext();
-function blip(freq) {
+function blip(freq) {                                    <span class="c">// freq: how high the beep is</span>
   const o = ac.createOscillator(), v = ac.createGain();
-  o.type = <span class="s">"square"</span>; o.frequency.value = freq;          <span class="c">// square wave = retro</span>
-  v.gain.setValueAtTime(<span class="n">0.08</span>, ac.currentTime);
-  v.gain.exponentialRampToValueAtTime(<span class="n">0.001</span>, ac.currentTime + <span class="n">0.15</span>);
+  o.type = <span class="s">"square"</span>; o.frequency.value = freq;
+  v.gain.setValueAtTime(<span class="n">0.08</span>, ac.currentTime);          <span class="c">// quiet</span>
+  v.gain.exponentialRampToValueAtTime(<span class="n">0.001</span>, ac.currentTime + <span class="n">0.15</span>);   <span class="c">// fade out</span>
   o.connect(v).connect(ac.destination); o.start(); o.stop(ac.currentTime + <span class="n">0.15</span>);
 }</code></pre>
-    <p>Browsers block sound until the user clicks something, so add a "SOUND: OFF" button that turns it on.</p>
+    <p>Browsers won't play sound until the visitor clicks something, so add a "SOUND: OFF" button that turns sound on.</p>
   </div></div>
 </div></section>
 
 <!-- ===================== LEVEL 12 ===================== -->
-<section class="level" data-level="12" data-icon="⚡" data-title="Scrollytelling charts">
-<header><span class="num">12</span><h2>⚡ The data section: charts that tell a story</h2><div class="meta"><b>~60 min</b><br>4 steps + playground</div></header>
+<section class="level" data-level="12" data-icon="⚡" data-title="Charts that tell a story">
+<header><span class="num">12</span><h2>⚡ Charts that change as you scroll</h2><div class="meta"><b>~60 min</b><br>4 steps + playground</div></header>
 <div class="body">
-  <div class="mission"><b>Mission:</b> below the game, captions scroll on the left while a pinned chart on the right changes to match. You'll draw charts with plain SVG: no chart library, so you control every pixel.</div>
+  <div class="mission"><b>Goal:</b> under the game, short text cards scroll by on one side while a chart on the other side changes to match each card.</div>
 
   <div class="step" data-xp="20"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>The layout: sticky chart + scrolling captions <span class="t">10 min</span></h3>
-    <pre><code>.scrolly { display: grid; grid-template-columns: 360px 1fr; }
-.fig     { position: sticky; top: 5vh; height: 88vh; }   <span class="c">/* stays pinned */</span>
-.step    { min-height: 85vh; }                          <span class="c">/* one caption per screen */</span></code></pre>
-    <p>On scroll, find the caption crossing the middle of the screen and draw its chart: <code>el.getBoundingClientRect()</code> tells you where each caption is.</p>
+    <h3>The layout <span class="t">10 min</span></h3>
+    <p>Two columns: text cards on the left, one chart on the right that stays stuck to the screen. Each card is about one screen tall.</p>
+    <pre><code>.scrolly { display: grid; grid-template-columns: 360px 1fr; }   <span class="c">/* two columns */</span>
+.fig     { position: sticky; top: 5vh; height: 88vh; }       <span class="c">/* the chart stays put */</span>
+.step    { min-height: 85vh; }                               <span class="c">/* each card ≈ one screen */</span></code></pre>
+    <p>As you scroll, check which card is in the middle of the screen, and draw that card's chart.</p>
   </div></div>
 
   <div class="step" data-xp="30"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>Play: a bar chart from scratch <span class="t">20 min</span></h3>
-    <p>SVG is HTML for shapes: <code>&lt;rect&gt;</code>, <code>&lt;circle&gt;</code>, <code>&lt;text&gt;</code>. The scale function <code>x(v)</code> is the only math, and it's the same as normalizing a pandas column.</p>
+    <h3>Try it: draw a bar chart yourself <span class="t">20 min</span></h3>
+    <p>Charts here are made of simple shapes: rectangles for bars and text for labels. The only math is turning a number into a bar length.</p>
     <div class="play" data-start="pg-svg"><div class="ph"><b>PLAYGROUND</b><span class="sp"></span><button class="btn run" type="button">▶ RUN</button><button class="btn reset" type="button">RESET</button></div><div class="pg"><textarea spellcheck="false" wrap="off" aria-label="Code"></textarea><iframe title="Result" sandbox="allow-scripts"></iframe></div>
-    <div class="goal"><b>Your goals:</b> (1) highlight "Spanish (Mexican)" in gold. (2) sort the bars biggest first. (3) add the value at the end of each bar.</div></div>
+    <div class="goal"><b>Try these:</b> (1) change the bar color <code>#8f98d3</code> to gold, <code>#ffcf4a</code>. (2) change Turkish's number from 20 to 28 and see its bar grow. (3) Hard one: color only the "Spanish (Mexican)" bar gold.</div></div>
   </div></div>
 
   <div class="step" data-xp="20"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>The six charts, recipe-card style <span class="t">20 min</span></h3>
+    <h3>The charts in the real game <span class="t">20 min</span></h3>
     <table>
-      <tr><th>Chart</th><th>Shape</th><th>Data</th></tr>
-      <tr><td>Earliest 25 / latest 12 words</td><td>dot + range bar per word</td><td>median and middle-half age across 20+ languages</td></tr>
-      <tr><td>First 50 in adult top 1,000</td><td>horizontal bars</td><td>count per language</td></tr>
-      <tr><td>Understanding → saying</td><td>two squares joined by a line</td><td>median understood age; said = understood + median gap; 15+ languages</td></tr>
-      <tr><td>Months after nouns</td><td>3 dots per language on a line</td><td>median age of verbs, adjectives, function words minus nouns</td></tr>
-      <tr><td>Most / least typical words</td><td>diverging bars</td><td>log-odds z-scores from Level 3</td></tr>
+      <tr><th>Chart</th><th>What it looks like</th><th>What it shows</th></tr>
+      <tr><td>First and last words</td><td>a dot and a bar for each word</td><td>the typical age babies say each word</td></tr>
+      <tr><td>Baby words vs. adult words</td><td>one bar per language</td><td>how many of a baby's first 50 words are among adults' 1,000 most common</td></tr>
+      <tr><td>Understanding → saying</td><td>two squares joined by a line</td><td>how many months pass between understanding a word and saying it</td></tr>
+      <tr><td>Months after nouns</td><td>colored dots on a line, one row per language</td><td>how much later verbs, adjectives and function words come than nouns</td></tr>
+      <tr><td>Most and least typical words</td><td>bars going left and right</td><td>the scores from Level 3's bonus boss</td></tr>
     </table>
-    <p>Overlapping dots? Nudge them sideways a few pixels so every color peeks out.</p>
+    <p>If two dots land in the same spot, shift them a little to the side so you can see both colors.</p>
   </div></div>
 
   <div class="step" data-xp="15"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>Tooltips that behave on phones <span class="t">10 min</span></h3>
-    <p>Mouse: show on <code>pointermove</code>. Touch: show on <code>click</code> (a tap), and hide on any scroll so a tooltip never sits on top of a chart.</p>
+    <h3>Pop-up details that behave on phones <span class="t">10 min</span></h3>
+    <p>On a computer, show a chart's details when the mouse moves over it. On a phone, show them when you tap, and hide them as soon as you scroll so they never cover the chart.</p>
   </div></div>
 </div></section>
 
@@ -782,76 +792,79 @@ function blip(freq) {
 <section class="level" data-level="13" data-icon="🎨" data-title="Make it work on phones">
 <header><span class="num">13</span><h2>🎨 Make it work on phones</h2><div class="meta"><b>~30 min</b><br>3 steps</div></header>
 <div class="body">
-  <div class="mission"><b>Mission:</b> half your readers are on phones. Test like one.</div>
+  <div class="mission"><b>Goal:</b> lots of people will open your page on a phone. Make sure it looks right there too.</div>
 
   <div class="step" data-xp="15"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>Pretend to be a phone <span class="t">5 min</span></h3>
-    <p>F12 → click the little phone-and-tablet icon (top left of DevTools) → choose "iPhone 14". Reload.</p>
-    <div class="check">Your page is now 390px wide. Things are probably overlapping. That's normal. That's the point.</div>
+    <h3>Make your computer pretend to be a phone <span class="t">5 min</span></h3>
+    <p>Press F12. In the panel, click the small icon that looks like a phone in front of a tablet (top left). Choose "iPhone 14" from the list at the top. Reload the page.</p>
+    <div class="check">The page is now phone-sized. Things probably overlap. That's normal, and it's what you'll fix.</div>
   </div></div>
 
   <div class="step" data-xp="20"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>Media queries = <code>if</code> statements for screen size <span class="t">15 min</span></h3>
+    <h3>Different rules for small screens <span class="t">15 min</span></h3>
+    <p>You can write CSS rules that only apply when the screen is narrow. It works like an <code>if</code>: "if the screen is 880 pixels wide or less, do this".</p>
     <pre><code>@media (max-width: 880px) {
-  .scrolly { grid-template-columns: 1fr; }   <span class="c">/* one column */</span>
-  .scrolly &gt; .fig { display: none; }        <span class="c">/* no pinned chart */</span>
-  .step { min-height: 0; }                   <span class="c">/* captions stack normally */</span>
+  .scrolly { grid-template-columns: 1fr; }   <span class="c">/* one column instead of two */</span>
+  .scrolly &gt; .fig { display: none; }        <span class="c">/* no stuck chart */</span>
+  .step { min-height: 0; }                   <span class="c">/* cards stack normally */</span>
 }</code></pre>
-    <p>On small screens, put a copy of each chart right under its caption instead of pinning one chart. In JavaScript, check the same breakpoint with <code>matchMedia("(max-width: 880px)").matches</code>.</p>
+    <p>On phones, put a copy of each chart right under its text card instead of one stuck chart.</p>
   </div></div>
 
   <div class="step" data-xp="15"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>The phone address-bar trap <span class="t">5 min</span></h3>
-    <p>Phones fire a <code>resize</code> event every time the address bar slides in or out while you scroll. If you redraw charts on every resize, they jump. Only redraw when the <b>width</b> actually changes.</p>
+    <h3>The phone address-bar problem <span class="t">5 min</span></h3>
+    <p>On phones, the address bar slides in and out as you scroll, and the browser treats that as the screen changing size. If your charts redraw every time, they jump around. Only redraw when the screen's <b>width</b> really changes, like when you turn the phone sideways.</p>
   </div></div>
 </div></section>
 
 <!-- ===================== LEVEL 14 ===================== -->
-<section class="level" data-level="14" data-icon="🚀" data-title="Ship it">
-<header><span class="num">14</span><h2>🚀 Ship it to the world</h2><div class="meta"><b>~25 min</b><br>3 steps</div></header>
+<section class="level" data-level="14" data-icon="🚀" data-title="Put it online">
+<header><span class="num">14</span><h2>🚀 Put it online</h2><div class="meta"><b>~25 min</b><br>3 steps</div></header>
 <div class="body">
-  <div class="mission"><b>Mission:</b> put it on GitHub, make it a live website, and embed it in your portfolio.</div>
+  <div class="mission"><b>Goal:</b> save your project on GitHub, turn it into a real website with its own address, and add it to your portfolio.</div>
 
   <div class="step" data-xp="20"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>Push to GitHub <span class="t">10 min</span></h3>
-    <pre><code>python build.py
-git init &amp;&amp; git add index.html template.html build.py im-baby-analysis README.md
-git commit -m <span class="s">"I'm Baby, level 1"</span>
+    <h3>Upload to GitHub <span class="t">10 min</span></h3>
+    <p>First, on github.com, click <b>New</b> to make an empty project called <code>im-baby</code> (don't add a README). Then, in the terminal, inside your <code>im-baby</code> folder:</p>
+    <pre><code>python3 build.py                     <span class="c"># make sure index.html is up to date</span>
+git init                             <span class="c"># start tracking this folder</span>
+git add index.html template.html build.py im-baby-analysis
+git commit -m <span class="s">"I'm Baby, first version"</span>   <span class="c"># save a snapshot</span>
 git branch -M main
-git remote add origin https://github.com/YOUR-NAME/im-baby.git
-git push -u origin main</code></pre>
-    <p>Create the empty repo on github.com first (New → name it <code>im-baby</code>, no README).</p>
+git remote add origin https://github.com/YOUR-NAME/im-baby.git   <span class="c"># put your GitHub name here</span>
+git push -u origin main              <span class="c"># upload</span></code></pre>
   </div></div>
 
   <div class="step" data-xp="20"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>Turn on GitHub Pages <span class="t">5 min</span></h3>
-    <p>Repo → <b>Settings</b> → <b>Pages</b> → Source: "Deploy from a branch" → Branch: <code>main</code>, folder <code>/ (root)</code> → Save. Wait a minute or two.</p>
-    <div class="check"><code>https://YOUR-NAME.github.io/im-baby/</code> shows your game. Send it to one friend right now. Dopamine secured.</div>
+    <h3>Turn it into a website <span class="t">5 min</span></h3>
+    <p>On your project's GitHub page: <b>Settings</b> → <b>Pages</b> → under "Source" pick "Deploy from a branch" → pick <code>main</code> and <code>/ (root)</code> → <b>Save</b>. Wait a minute or two.</p>
+    <div class="check">Going to <code>https://YOUR-NAME.github.io/im-baby/</code> shows your game. Send the link to a friend!</div>
   </div></div>
 
   <div class="step" data-xp="20"><input type="checkbox" aria-label="Done"><div class="txt">
-    <h3>Embed it in your portfolio (e.g. Cargo) <span class="t">10 min</span></h3>
+    <h3>Add it to your portfolio <span class="t">10 min</span></h3>
+    <p>Most portfolio sites (like Cargo) let you paste a bit of code. This shows your game inside your portfolio page:</p>
     <pre><code>&lt;iframe src="https://YOUR-NAME.github.io/im-baby/" title="I'm Baby"
         style="width:100%; height:100vh; border:0;" loading="lazy"&gt;&lt;/iframe&gt;</code></pre>
-    <p>Or link to it with a big pixel button. Scroll-driven pages often feel better full-screen than inside an iframe, so a link plus a GIF preview is a strong option.</p>
+    <p>Scrolling games often work better full screen, so a big button that links to the game is also a good choice.</p>
   </div></div>
 
   <div class="quiz" data-xp="15">
-    <div class="q">You changed a color in <code>index.html</code>, ran <code>build.py</code>, and the change vanished. Why?</div>
-    <button data-ok="0">GitHub reverted it</button>
-    <button data-ok="1"><code>build.py</code> rewrites <code>index.html</code> from <code>template.html</code></button>
-    <button data-ok="0">CSS colors need a restart</button>
-    <div class="why">Golden rule from Level 7: edit the template, build the page.</div>
+    <div class="q">You changed a color in <code>index.html</code>, ran <code>build.py</code>, and your change disappeared. Why?</div>
+    <button data-ok="0">GitHub undid it</button>
+    <button data-ok="1"><code>build.py</code> rebuilds <code>index.html</code> from <code>template.html</code></button>
+    <button data-ok="0">Colors need the computer to restart</button>
+    <div class="why">Remember the rule from Level 7: change the template, then build.</div>
   </div>
 </div></section>
 
-  <section class="level" data-level="15" data-icon="🏆" data-title="Victory lap">
-  <header><span class="num">★</span><h2>🏆 Victory lap</h2><div class="meta"><b>forever</b><br>bonus quests</div></header>
+  <section class="level" data-level="15" data-icon="🏆" data-title="You did it">
+  <header><span class="num">★</span><h2>🏆 You did it!</h2><div class="meta"><b>any time</b><br>extra challenges</div></header>
   <div class="body">
-    <div class="mission"><b>You built a data game.</b> Python pipeline, JSON, canvas, scroll mechanics, SVG charts, mobile layout, deployment. That's a full-stack data-journalism project.</div>
-    <div class="step" data-xp="25"><input type="checkbox" aria-label="Done"><div class="txt"><h3>Side quest: audit yourself <span class="t">20 min</span></h3><p>Pick one chart. For every number in its caption, find the line of code that computes it. Anything you can't trace is a bug waiting to happen.</p></div></div>
-    <div class="step" data-xp="25"><input type="checkbox" aria-label="Done"><div class="txt"><h3>Side quest: add a language feature <span class="t">30 min</span></h3><p>Add a "compare with another language" dropdown to the word list pop-up. You already know every piece you need.</p></div></div>
-    <div class="step" data-xp="25"><input type="checkbox" aria-label="Done"><div class="txt"><h3>Side quest: write the README <span class="t">20 min</span></h3><p>Explain your data, methods and caveats in plain words. Future you will cry with gratitude.</p></div></div>
+    <div class="mission"><b>You built a data game from scratch:</b> the data, the page, the pixel art, the scrolling, the charts, the phone version, and putting it online.</div>
+    <div class="step" data-xp="25"><input type="checkbox" aria-label="Done"><div class="txt"><h3>Extra: double-check your numbers <span class="t">20 min</span></h3><p>Pick one chart. For every number in its text, find the line of code that works it out. If you can't find one, it might be wrong.</p></div></div>
+    <div class="step" data-xp="25"><input type="checkbox" aria-label="Done"><div class="txt"><h3>Extra: compare two languages <span class="t">30 min</span></h3><p>Add a menu to the word pop-up so you can see another language's words next to your own. You already know every piece you need.</p></div></div>
+    <div class="step" data-xp="25"><input type="checkbox" aria-label="Done"><div class="txt"><h3>Extra: write your README <span class="t">20 min</span></h3><p>In plain words, write where your data comes from, what you did with it, and its weak spots. Future you will be grateful.</p></div></div>
   </div></section>
 </main>
 
@@ -900,7 +913,8 @@ git push -u origin main</code></pre>
 
 <script type="text/plain" id="pg-js"><pre id="out" style="font: 15px monospace;"></pre>
 <script>
-  // same shape as story_data.json: [meaning, word, class, age_says, age_understands, median, freq_rank, english]
+  // each word: [idea, word, kind, age_says, age_understands, typical_age, adult_rank, english]
+  // kind: 0 = noun, 1 = verb, 2 = function word, 3 = sound or routine, 4 = adjective
   // real ages for Mexican Spanish (median and frequency left out to keep it short)
   const rows = [
     ["mommy", "mamá",   0, 11.4, 5.2,  null, null, "mommy"],
@@ -911,7 +925,7 @@ git push -u origin main</code></pre>
     ["big",   "grande", 4, 28.1, null, null, null, "big"],
   ];
   const t = 18;                                   // the baby's age in months
-  const said = rows.filter((r) => r[3] <= t);     // like: [r for r in rows if r[3] <= t]
+  const said = rows.filter((r) => r[3] <= t);     // keep the words learned by age t
   const log = (s) => document.getElementById("out").textContent += s + "\n";
 
   log(`At ${t} months I say ${said.length} words:`);
